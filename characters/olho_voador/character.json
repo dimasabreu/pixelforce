@@ -1,0 +1,8 @@
+{
+ "nome": "Olho voador",
+ "tipo": "bicho",
+ "pedido": "olho voador",
+ "ordem": 5,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “olho voador”."
+}

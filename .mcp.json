@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pixelforce": {
+      "type": "stdio",
+      "command": "target/release/pixelforce.exe",
+      "args": ["mcp"]
+    }
+  }
+}

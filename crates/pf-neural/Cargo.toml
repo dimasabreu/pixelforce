@@ -1,0 +1,16 @@
+[package]
+name = "pf-neural"
+version.workspace = true
+edition.workspace = true
+description = "Máscara e pose por redes neurais locais (opcional)"
+
+[dependencies]
+pf-core.workspace = true
+pf-vision.workspace = true
+rten = "0.28"
+rten-tensor = "0.28"
+serde_json.workspace = true
+
+[dev-dependencies]
+pf-rig.workspace = true
+pf-motion.workspace = true

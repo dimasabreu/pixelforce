@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = ["crates/pf-core", "crates/pf-vision", "crates/pf-motion", "crates/pf-rig", "crates/pf-vfx", "crates/pf-volume", "crates/pf-neural", "crates/pf-map", "crates/pf-ui", "crates/pf-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+pf-core = { path = "crates/pf-core" }
+pf-vision = { path = "crates/pf-vision" }
+pf-motion = { path = "crates/pf-motion" }
+pf-rig = { path = "crates/pf-rig" }
+pf-vfx = { path = "crates/pf-vfx" }
+pf-volume = { path = "crates/pf-volume" }
+pf-neural = { path = "crates/pf-neural" }
+pf-map = { path = "crates/pf-map" }
+pf-ui = { path = "crates/pf-ui" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+glam = { version = "0.34", features = ["serde"] }
+rayon = "1"
+png = "0.18"
+gif = { version = "0.14", default-features = false, features = ["std"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+gltf = { version = "1.4", default-features = false, features = ["utils", "names"] }
+
+# Laços de pixel em modo debug são lentos demais para iterar.
+[profile.dev]
+opt-level = 2
+debug = 1
+[profile.test]
+opt-level = 2
+[profile.release]
+opt-level = 3

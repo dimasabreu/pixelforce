@@ -1,0 +1,25 @@
+{
+ "nome": "Golem de pedra e musgo",
+ "tipo": "volume",
+ "modelo": "modelo.json",
+ "acoes": [
+  "idle",
+  "walk",
+  "run",
+  "attack_unarmed",
+  "taunt",
+  "hurt",
+  "death"
+ ],
+ "direcoes": [
+  "s",
+  "se",
+  "e",
+  "ne",
+  "n",
+  "no",
+  "o",
+  "so"
+ ],
+ "inclinacao": 20
+}

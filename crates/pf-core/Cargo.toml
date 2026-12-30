@@ -1,0 +1,11 @@
+[package]
+name = "pf-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+png.workspace = true
+gif.workspace = true
+image.workspace = true

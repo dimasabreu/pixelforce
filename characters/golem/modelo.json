@@ -1,0 +1,885 @@
+{
+ "nome": "Golem de pedra e musgo",
+ "perna": 44,
+ "corpo": {
+  "quadril": 0.21,
+  "espinha": 0.3,
+  "peito": 0.36,
+  "cabeca": 0.2,
+  "ombro": 0.5,
+  "braco": 0.46,
+  "antebraco": 0.52,
+  "mao": 0.14
+ },
+ "paleta": {
+  "nota": "indices comecam em 1; 0 = transparente; rampas do escuro frio ao claro quente",
+  "colors": [
+   "#100e18",
+   "#232239",
+   "#3b3e58",
+   "#5c6271",
+   "#878880",
+   "#b8b094",
+   "#e8deb6",
+   "#142e30",
+   "#255044",
+   "#4a793c",
+   "#86a63e",
+   "#cad063",
+   "#123657",
+   "#1d7c9b",
+   "#46d0ce",
+   "#b8fbe4",
+   "#fbfff0",
+   "#4a2f33"
+  ],
+  "ramps": [
+   {
+    "name": "pedra",
+    "idx": [
+     2,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "name": "musgo",
+    "idx": [
+     1,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "name": "arcano",
+    "idx": [
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "name": "runa",
+    "idx": [
+     2,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "name": "raiz",
+    "idx": [
+     1,
+     8,
+     18,
+     10
+    ]
+   }
+  ]
+ },
+ "contorno": "musgo",
+ "sombra": 3,
+ "segura_l": {
+  "braco": [
+   0.5,
+   -0.85,
+   0.1
+  ],
+  "antebraco": [
+   0.12,
+   -0.95,
+   0.28
+  ],
+  "peso": 0.55
+ },
+ "segura_r": {
+  "braco": [
+   -0.5,
+   -0.85,
+   0.1
+  ],
+  "antebraco": [
+   -0.12,
+   -0.95,
+   0.28
+  ],
+  "peso": 0.55
+ },
+ "vivos": [
+  {
+   "tipo": "orbe",
+   "osso": "chest",
+   "em": [
+    0,
+    5.5,
+    17.5
+   ],
+   "raio": 5.5,
+   "rampa": "arcano",
+   "ilumina": [
+    "runa",
+    24,
+    0.9
+   ]
+  }
+ ],
+ "formas": [
+  {
+   "nome": "ventre",
+   "tipo": "elipsoide",
+   "ossos": [
+    "spine"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0,
+    4,
+    0
+   ],
+   "tamanho": [
+    13,
+    9.5,
+    11
+   ],
+   "quina": 3,
+   "tom": 0.04
+  },
+  {
+   "nome": "bacia",
+   "tipo": "elipsoide",
+   "ossos": [
+    "hips"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0,
+    -1,
+    0
+   ],
+   "tamanho": [
+    14,
+    7,
+    11
+   ],
+   "quina": 3,
+   "tom": 0.03
+  },
+  {
+   "nome": "peito",
+   "tipo": "elipsoide",
+   "ossos": [
+    "chest"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0,
+    6,
+    0
+   ],
+   "tamanho": [
+    21.5,
+    13.5,
+    15.5
+   ],
+   "quina": 2.8,
+   "tom": 0.0,
+   "decalque": {
+    "em": [
+     0,
+     -1
+    ],
+    "grade": [
+     "......1.........................1....",
+     "......11.......................11....",
+     ".......11.....................1......",
+     "........1ee.................ee1......",
+     "..........ff...............ff........",
+     "...........ff.............ff.........",
+     "............gf...........fg..........",
+     ".....................................",
+     "1111eeff.......................ffe11.",
+     "....11..eg...................ge...111",
+     ".....................................",
+     ".....................................",
+     "...........gf.............fg.........",
+     "..........ff...............ff........",
+     ".......1ee..................ee1......",
+     "......11......................11.....",
+     ".....11........................11....",
+     ".....1..........................1...."
+    ]
+   }
+  },
+  {
+   "nome": "engaste",
+   "tipo": "elipsoide",
+   "ossos": [
+    "chest"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0,
+    5.5,
+    14
+   ],
+   "tamanho": [
+    7.4,
+    7.2,
+    2.4
+   ],
+   "tom": -0.3,
+   "quina": 2.4
+  },
+  {
+   "nome": "costas",
+   "tipo": "elipsoide",
+   "ossos": [
+    "chest"
+   ],
+   "rampa": "musgo",
+   "centro": [
+    0,
+    13,
+    -7
+   ],
+   "tamanho": [
+    15,
+    6.5,
+    9
+   ],
+   "quina": 2.6,
+   "orla": [
+    "pedra",
+    0
+   ],
+   "tom": -0.08
+  },
+  {
+   "nome": "cristal1",
+   "tipo": "tubo",
+   "ossos": [
+    "chest"
+   ],
+   "rampa": "arcano",
+   "perfil": [
+    [
+     0,
+     4,
+     4
+    ],
+    [
+     0.6,
+     3.4,
+     3.4
+    ],
+    [
+     1,
+     0.4,
+     0.4
+    ]
+   ],
+   "caminho": [
+    [
+     -8,
+     12,
+     -12
+    ],
+    [
+     -13,
+     23,
+     -16
+    ],
+    [
+     -17,
+     33,
+     -19
+    ]
+   ],
+   "quina": 1.4,
+   "metal": 0.5,
+   "tom": 0.12
+  },
+  {
+   "nome": "cristal2",
+   "tipo": "tubo",
+   "ossos": [
+    "chest"
+   ],
+   "rampa": "arcano",
+   "perfil": [
+    [
+     0,
+     3,
+     3
+    ],
+    [
+     0.6,
+     2.6,
+     2.6
+    ],
+    [
+     1,
+     0.4,
+     0.4
+    ]
+   ],
+   "caminho": [
+    [
+     -2,
+     12,
+     -14
+    ],
+    [
+     -3,
+     19,
+     -19
+    ],
+    [
+     -4,
+     25,
+     -23
+    ]
+   ],
+   "quina": 1.4,
+   "metal": 0.5,
+   "tom": 0.12
+  },
+  {
+   "nome": "cristal3",
+   "tipo": "tubo",
+   "ossos": [
+    "chest"
+   ],
+   "rampa": "arcano",
+   "perfil": [
+    [
+     0,
+     2.8,
+     2.8
+    ],
+    [
+     0.6,
+     2.4,
+     2.4
+    ],
+    [
+     1,
+     0.4,
+     0.4
+    ]
+   ],
+   "caminho": [
+    [
+     8,
+     9,
+     -14
+    ],
+    [
+     12,
+     14,
+     -19
+    ],
+    [
+     16,
+     18,
+     -23
+    ]
+   ],
+   "quina": 1.4,
+   "metal": 0.5,
+   "tom": 0.12
+  },
+  {
+   "nome": "raiz1",
+   "tipo": "tubo",
+   "ossos": [
+    "hips"
+   ],
+   "rampa": "raiz",
+   "perfil": [
+    [
+     0,
+     1.7,
+     1.4
+    ],
+    [
+     1,
+     0.7,
+     0.7
+    ]
+   ],
+   "caminho": [
+    [
+     -9,
+     1,
+     11
+    ],
+    [
+     -10,
+     -7,
+     13
+    ],
+    [
+     -8.6,
+     -14,
+     13
+    ]
+   ],
+   "fino": true,
+   "mola": 0.4,
+   "tom": 0.14
+  },
+  {
+   "nome": "raiz2",
+   "tipo": "tubo",
+   "ossos": [
+    "hips"
+   ],
+   "rampa": "raiz",
+   "perfil": [
+    [
+     0,
+     1.6,
+     1.3
+    ],
+    [
+     1,
+     0.7,
+     0.7
+    ]
+   ],
+   "caminho": [
+    [
+     6,
+     1,
+     11.4
+    ],
+    [
+     7,
+     -5,
+     13
+    ],
+    [
+     6,
+     -10,
+     13
+    ]
+   ],
+   "fino": true,
+   "mola": 0.4,
+   "tom": 0.14
+  },
+  {
+   "nome": "cabeca",
+   "tipo": "elipsoide",
+   "ossos": [
+    "head"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0,
+    5,
+    9
+   ],
+   "tamanho": [
+    7.6,
+    6.4,
+    6.8
+   ],
+   "quina": 3,
+   "tom": 0.06,
+   "decalque": {
+    "em": [
+     0,
+     -0.4
+    ],
+    "grade": [
+     "33.........33",
+     "1111.....1111",
+     ".1ffg1.1gff1.",
+     ".1eff1.1ffe1.",
+     "..111...111..",
+     ".............",
+     "...1111111...",
+     "....3.3.3...."
+    ]
+   }
+  },
+  {
+   "nome": "topete",
+   "tipo": "elipsoide",
+   "ossos": [
+    "head"
+   ],
+   "rampa": "musgo",
+   "centro": [
+    -1.2,
+    10.6,
+    7.4
+   ],
+   "tamanho": [
+    5.4,
+    2.2,
+    5.2
+   ],
+   "quina": 2.4,
+   "tom": -0.05
+  },
+  {
+   "nome": "ombro",
+   "tipo": "elipsoide",
+   "ossos": [
+    "arm_l"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    4,
+    2,
+    0
+   ],
+   "tamanho": [
+    12.5,
+    10.5,
+    12
+   ],
+   "quina": 3,
+   "tom": -0.04,
+   "decalque": {
+    "em": [
+     2,
+     -3
+    ],
+    "grade": [
+     "......2....",
+     ".....22....",
+     "2...2......",
+     ".222.2.....",
+     "......22...",
+     "........2.."
+    ]
+   },
+   "espelha": true
+  },
+  {
+   "nome": "musgo_ombro",
+   "tipo": "elipsoide",
+   "ossos": [
+    "arm_l"
+   ],
+   "rampa": "musgo",
+   "centro": [
+    2.6,
+    8.2,
+    -1
+   ],
+   "tamanho": [
+    10,
+    5.6,
+    10.4
+   ],
+   "quina": 2.3,
+   "tom": 0.0,
+   "espelha": true
+  },
+  {
+   "nome": "cipo1",
+   "tipo": "tubo",
+   "ossos": [
+    "arm_l"
+   ],
+   "rampa": "musgo",
+   "perfil": [
+    [
+     0,
+     1.6,
+     1.3
+    ],
+    [
+     0.6,
+     1.2,
+     1.1
+    ],
+    [
+     1,
+     0.7,
+     0.7
+    ]
+   ],
+   "caminho": [
+    [
+     7,
+     8,
+     10.4
+    ],
+    [
+     8,
+     2,
+     12.6
+    ],
+    [
+     8,
+     -5,
+     12.8
+    ],
+    [
+     8,
+     -11,
+     12.4
+    ]
+   ],
+   "fino": true,
+   "mola": 0.5,
+   "tom": -0.02
+  },
+  {
+   "nome": "cipo2",
+   "tipo": "tubo",
+   "ossos": [
+    "arm_r"
+   ],
+   "rampa": "musgo",
+   "perfil": [
+    [
+     0,
+     1.6,
+     1.3
+    ],
+    [
+     1,
+     0.7,
+     0.7
+    ]
+   ],
+   "caminho": [
+    [
+     -3,
+     8,
+     10.4
+    ],
+    [
+     -3.4,
+     3,
+     12.6
+    ],
+    [
+     -3.6,
+     -3,
+     12.8
+    ]
+   ],
+   "fino": true,
+   "mola": 0.5,
+   "tom": -0.02
+  },
+  {
+   "nome": "cipo3",
+   "tipo": "tubo",
+   "ossos": [
+    "chest"
+   ],
+   "rampa": "musgo",
+   "perfil": [
+    [
+     0,
+     1.8,
+     1.4
+    ],
+    [
+     1,
+     0.7,
+     0.7
+    ]
+   ],
+   "caminho": [
+    [
+     9,
+     17,
+     9
+    ],
+    [
+     10.4,
+     11,
+     14.6
+    ],
+    [
+     11,
+     4,
+     16
+    ]
+   ],
+   "fino": true,
+   "mola": 0.4,
+   "tom": -0.04
+  },
+  {
+   "nome": "braco",
+   "tipo": "tubo",
+   "ossos": [
+    "arm_l"
+   ],
+   "rampa": "pedra",
+   "perfil": [
+    [
+     0,
+     7.4,
+     7.4
+    ],
+    [
+     1,
+     6.4,
+     6.4
+    ]
+   ],
+   "tom": -0.05,
+   "quina": 2.8,
+   "espelha": true
+  },
+  {
+   "nome": "antebraco",
+   "tipo": "elipsoide",
+   "ossos": [
+    "forearm_l"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0.8,
+    -11.5,
+    0
+   ],
+   "tamanho": [
+    9.8,
+    13.5,
+    10
+   ],
+   "quina": 2.8,
+   "tom": -0.04,
+   "decalque": {
+    "em": [
+     0,
+     0
+    ],
+    "grade": [
+     "....f....",
+     "...f.f...",
+     "..e...e..",
+     "...f.f...",
+     "....f....",
+     "....f....",
+     "..eefee..",
+     "....e...."
+    ]
+   },
+   "espelha": true
+  },
+  {
+   "nome": "punho",
+   "tipo": "caixa",
+   "ossos": [
+    "hand_l"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0.4,
+    -5,
+    1.2
+   ],
+   "tamanho": [
+    8.6,
+    6.6,
+    8.4
+   ],
+   "quina": 6,
+   "tom": 0.04,
+   "espelha": true
+  },
+  {
+   "nome": "coxa",
+   "tipo": "tubo",
+   "ossos": [
+    "thigh_l"
+   ],
+   "rampa": "pedra",
+   "perfil": [
+    [
+     0,
+     8,
+     8.4
+    ],
+    [
+     1,
+     7,
+     7.4
+    ]
+   ],
+   "tom": 0.05,
+   "quina": 2.8,
+   "espelha": true
+  },
+  {
+   "nome": "canela",
+   "tipo": "elipsoide",
+   "ossos": [
+    "shin_l"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0.4,
+    -8.4,
+    0
+   ],
+   "tamanho": [
+    8.6,
+    10.6,
+    9
+   ],
+   "quina": 3,
+   "tom": 0.03,
+   "decalque": {
+    "em": [
+     0,
+     -1
+    ],
+    "grade": [
+     ".....1...",
+     "....1....",
+     "...11....",
+     "..1..1...",
+     "......1.."
+    ]
+   },
+   "espelha": true
+  },
+  {
+   "nome": "pe",
+   "tipo": "caixa",
+   "ossos": [
+    "foot_l"
+   ],
+   "rampa": "pedra",
+   "centro": [
+    0.4,
+    0.6,
+    3.4
+   ],
+   "tamanho": [
+    8.8,
+    3.6,
+    10.6
+   ],
+   "quina": 6,
+   "tom": -0.03,
+   "espelha": true
+  }
+ ]
+}

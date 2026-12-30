@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>PixelForce em JavaScript</title>
+<style>body{margin:0;background:#2b2b38;color:#ddd;font:16px sans-serif;text-align:center}canvas{display:block;margin:16px auto;max-width:100%;background:#4a6b4a}</style>
+<canvas width="960" height="600"></canvas>
+<p>Setas ou WASD andam. Espaço atira.</p>
+<p id="erro"></p>
+<script type="module">
+import { carregar, preparar, direcao } from "./pixelforce.js";
+try {
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const heroi = await carregar("arqueiro/arqueiro", ["idle", "walk", "attack"]);
+  const tecla = new Set(), flechas = [];
+  let x = 160, y = 130, dir = "s", antes = performance.now();
+  const VETOR = { e: [1, 0], se: [.7, .7], s: [0, 1], so: [-.7, .7], o: [-1, 0], no: [-.7, -.7], n: [0, -1], ne: [.7, -.7] };
+  onkeydown = (e) => { tecla.add(e.code); if (/Arrow|Space/.test(e.code)) e.preventDefault(); };
+  onkeyup = (e) => tecla.delete(e.code);
+  onblur = () => tecla.clear();
+  heroi.ao = (nome, p) => { if (nome === "projetil") flechas.push({ x: x + p.x, y: y + p.y, v: VETOR[dir] }); };
+  const tem = (...t) => t.some((k) => tecla.has(k)) ? 1 : 0;
+  function quadro(agora) {
+    const ms = Math.min(50, agora - antes); antes = agora;
+    const atirando = heroi.acao === "attack" && !heroi.fim;
+    const dx = tem("ArrowRight", "KeyD") - tem("ArrowLeft", "KeyA"), dy = tem("ArrowDown", "KeyS") - tem("ArrowUp", "KeyW");
+    if (!atirando) {
+      dir = direcao(dx, dy, dir);
+      if (tem("Space")) heroi.tocar("attack", dir, { recomeca: true });
+      else heroi.tocar(dx || dy ? "walk" : "idle", dir);
+      if (dx || dy) {
+        const passo = (heroi.info.speed_px_s || 40) * ms / 1000 / Math.hypot(dx, dy);
+        x = Math.max(20, Math.min(300, x + dx * passo)); y = Math.max(80, Math.min(195, y + dy * passo));
+      }
+    }
+    heroi.andar(ms);
+    preparar(ctx, 3);
+    ctx.clearRect(0, 0, 320, 200);
+    heroi.desenhar(ctx, x, y);
+    ctx.strokeStyle = "#f4e6c0";
+    for (const f of flechas) {
+      f.x += f.v[0] * ms * .25; f.y += f.v[1] * ms * .25;
+      ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.v[0] * 10, f.y - f.v[1] * 10); ctx.stroke();
+    }
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+} catch (e) {
+  document.querySelector("#erro").textContent = location.protocol === "file:" ? "Abra por um servidor local: python -m http.server, nesta pasta." : e;
+}
+</script>
+</html>

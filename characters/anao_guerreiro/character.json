@@ -1,0 +1,8 @@
+{
+ "nome": "Anão guerreiro",
+ "tipo": "criar",
+ "pedido": "anão guerreiro de barba ruiva, cota de malha, capa verde e machado",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “anão guerreiro de barba ruiva, cota de malha, capa verde e machado”."
+}

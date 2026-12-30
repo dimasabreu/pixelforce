@@ -1,0 +1,8 @@
+{
+ "nome": "Samurai",
+ "tipo": "criar",
+ "pedido": "samurai de kabuto e katana",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “samurai de kabuto e katana”."
+}

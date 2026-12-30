@@ -1,0 +1,27 @@
+{
+ "nome": "Mago (volumétrico)",
+ "tipo": "volume",
+ "modelo": "modelo.json",
+ "acoes": [
+  "idle",
+  "walk",
+  "run",
+  "fly",
+  "cast",
+  "attack_staff",
+  "hurt",
+  "death"
+ ],
+ "direcoes": [
+  "s",
+  "se",
+  "e",
+  "ne",
+  "n",
+  "no",
+  "o",
+  "so"
+ ],
+ "inclinacao": 20,
+ "nota": "modelo.json saiu desta frase, com criar --so-ficha: “mago de barba branca, robe azul com borda prata, chapéu e cajado”."
+}

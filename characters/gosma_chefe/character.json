@@ -1,0 +1,8 @@
+{
+ "nome": "Rei gosma",
+ "tipo": "bicho",
+ "pedido": "gosma verde chefe",
+ "ordem": 5,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “gosma verde chefe”."
+}

@@ -1,0 +1,8 @@
+{
+ "nome": "Aranha venenosa",
+ "tipo": "bicho",
+ "pedido": "aranha de veneno",
+ "ordem": 5,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “aranha de veneno”."
+}

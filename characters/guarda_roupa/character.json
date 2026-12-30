@@ -1,0 +1,27 @@
+{
+ "nome": "Guarda-roupa: armaduras modulares (modelos 3D)",
+ "tipo": "modelo3d",
+ "ordem": 3,
+ "arquivo": "ficha.json",
+ "nota": "Três modelos .glb viram um corpo de base e quatro conjuntos (aço, ouro, bárbaro e mago; o ouro é o aço com outra cor) divididos em capacete, peitoral, calças, luvas, botas, capa, escudo e arma. Cada peça tem o seu sheet e qualquer combinação encaixa.",
+ "acoes": [
+  "idle",
+  "walk",
+  "run",
+  "attack_sword",
+  "block",
+  "hurt",
+  "death"
+ ],
+ "direcoes": [
+  "s",
+  "se",
+  "e",
+  "ne",
+  "n",
+  "no",
+  "o",
+  "so"
+ ],
+ "inclinacao": 20
+}

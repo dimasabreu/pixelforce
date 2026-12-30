@@ -1,0 +1,6 @@
+* text=auto
+*.png binary
+*.gif binary
+*.glb binary
+*.onnx binary
+*.bvh -text

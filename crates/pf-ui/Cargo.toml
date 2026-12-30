@@ -1,0 +1,9 @@
+[package]
+name = "pf-ui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+pf-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,8 @@
+{
+ "nome": "Pirata",
+ "tipo": "criar",
+ "pedido": "pirata de barba preta, tapa-olho, chapéu preto, casaco vinho e espada",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “pirata de barba preta, tapa-olho, chapéu preto, casaco vinho e espada”."
+}

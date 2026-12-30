@@ -1,0 +1,769 @@
+{
+  "rules": [
+    {
+      "id": "ESCALA-INTEIRA",
+      "area": "escala",
+      "nome": "Ampliação por fator inteiro",
+      "definicao": "A arte só pode ser ampliada por 2, 3, 4 e assim por diante, com vizinho mais próximo. Fator quebrado deixa pixels de larguras diferentes.",
+      "como_medir": "Entradas: resolução base (Wb, Hb) e área desenhada na tela (Wt, Ht). Calcule kx = Wt/Wb e ky = Ht/Hb. Passa se kx = ky e kx é inteiro >= 1.",
+      "como_corrigir": "Use k = min(piso(tela_larg/Wb), piso(tela_alt/Hb)) e preencha a sobra com barras ou com mais cenário.",
+      "fonte": "https://ziva.sh/tools/pixel-perfect-resolution-calculator ; https://www.derekyu.com/makegames/pixelart.html"
+    },
+    {
+      "id": "ESCALA-DENSIDADE",
+      "area": "escala",
+      "nome": "Mesmo tamanho de pixel em toda a tela",
+      "definicao": "Personagens, tiles, ícones e efeitos mostrados juntos precisam ter pixels do mesmo tamanho na tela.",
+      "como_medir": "Entradas: lista de recursos com escala de exibição s. Para cada um, ache a escala interna k pela regra CONV-GRADE-INTEIRA e calcule d = k * s. Passa se todos os d da mesma tela forem iguais.",
+      "como_corrigir": "Reduza ao tamanho 1:1 os recursos com k > 1. Se a arte foi feita em outra resolução, redesenhe em vez de reescalar.",
+      "fonte": "https://www.getly.store/blog/pixel-art-item-icons ; https://saint11.art/img/pixel-tutorials/Resizing.gif"
+    },
+    {
+      "id": "FORMATO-SEM-PERDA",
+      "area": "formato",
+      "nome": "Arquivo sem compressão com perda",
+      "definicao": "JPG cria cores e ruído em volta das bordas. A arte deve ser salva em PNG ou GIF.",
+      "como_medir": "Leia os primeiros bytes do arquivo: 89 50 4E 47 = PNG, 47 49 46 38 = GIF, FF D8 FF = JPG. Reprova se for JPG.",
+      "como_corrigir": "Volte ao arquivo original. Se só existir o JPG, trate como imagem suja: regradeie, quantize e limpe os órfãos.",
+      "fonte": "https://pixeljoint.com/forum/forum_posts.asp?TID=11299"
+    },
+    {
+      "id": "ALFA-BINARIO",
+      "area": "formato",
+      "nome": "Transparência só 0 ou 255",
+      "definicao": "Sprite e tile não têm pixel meio transparente. Só efeitos visuais podem ter.",
+      "como_medir": "Entrada: tipo do recurso (sprite, tile, ui, vfx). Conte pixels com alfa diferente de 0 e de 255. Passa se for 0, exceto no tipo vfx.",
+      "como_corrigir": "Alfa >= 128 vira 255 e o resto vira 0. Depois troque a cor dos pixels de borda contaminados pelo fundo antigo.",
+      "fonte": "https://pixelparmesan.com/anti-aliasing-fundamentals-for-pixel-artists ; https://pypi.org/project/proper-pixel-art/"
+    },
+    {
+      "id": "LINHA-RETA-REGULAR",
+      "area": "linha",
+      "nome": "Degraus regulares em linha reta",
+      "definicao": "Numa reta inclinada, os degraus têm comprimentos iguais ou dois valores vizinhos que se alternam com ritmo.",
+      "como_medir": "Extraia o contorno de 1 px e, em cada trecho reto, liste os comprimentos dos degraus sem o primeiro e o último. Passa se max - min <= 1 e se o valor menos frequente nunca aparece duas vezes seguidas.",
+      "como_corrigir": "Redesenhe com degraus iguais ou com padrão do tipo 2,2,3,2,2,3. Se puder, ajuste o ângulo para 1:1, 2:1, 3:1 ou 4:1.",
+      "fonte": "https://saint11.art/img/pixel-tutorials/Fundamentals2.gif ; https://pixeljoint.com/forum/forum_posts.asp?TID=11299"
+    },
+    {
+      "id": "LINHA-CURVA-MONOTONA",
+      "area": "linha",
+      "nome": "Curva sem degrau que volta atrás",
+      "definicao": "Ao longo de um quarto de curva, os degraus só diminuem até o canto e depois só crescem.",
+      "como_medir": "Em cada arco sem ponto de inflexão, liste os comprimentos dos degraus e conte as inversões de tendência (diferença muda de sinal, ignorando zeros). Passa se houver no máximo 1 inversão por arco.",
+      "como_corrigir": "Reordene os degraus, por exemplo 5,3,2,1,1,2,3,5. Corrija o comprimento antes de pensar em AA.",
+      "fonte": "https://saint11.art/img/pixel-tutorials/Fundamentals2.gif"
+    },
+    {
+      "id": "LINHA-CANTO-L",
+      "area": "linha",
+      "nome": "Sem canto em L na linha de 1 px",
+      "definicao": "Pixels de uma linha fina se ligam na diagonal. Um pixel a mais no canto cria um ponto grosso.",
+      "como_medir": "Entrada: máscara da linha de 1 px. Conte pixels da linha que têm um vizinho horizontal e um vertical também na linha e que podem ser removidos sem quebrar a conexão em 8 direções. Passa se for menos de 2% dos pixels da linha (limite do projeto).",
+      "como_corrigir": "Apague o pixel do canto, exceto em cantos retos desenhados de propósito.",
+      "fonte": "conceito: https://saint11.art/img/pixel-tutorials/Fundamentals2.gif ; limite: heurística do projeto"
+    },
+    {
+      "id": "LINHA-ESPESSURA-MINIMA",
+      "area": "linha",
+      "nome": "Partes do corpo com pelo menos 2 px",
+      "definicao": "Membros, armas e hastes de 1 px somem no jogo e tremem na animação.",
+      "como_medir": "Na máscara opaca sem o contorno, aplique abertura morfológica com quadrado 2x2. Meça a área removida / área total. Passa se for <= 8% (limite do projeto).",
+      "como_corrigir": "Engrosse a parte para 2 ou 3 px, mesmo que fuja da proporção real. Exceções: fio, corda, antena e brilho.",
+      "fonte": "conceito: https://www.derekyu.com/makegames/pixelart2.html ; limite: heurística do projeto"
+    },
+    {
+      "id": "CLUSTER-ORFAOS",
+      "area": "cluster",
+      "nome": "Poucos pixels órfãos",
+      "definicao": "Órfão é um pixel sem nenhum dos 8 vizinhos da mesma cor. Sem função clara, é ruído.",
+      "como_medir": "Conte pixels opacos sem vizinho de mesma cor em 8 direções, fora das máscaras de olho, brilho, AA e dithering. Divida pelos pixels opacos. Passa se for <= 2% (limite do projeto).",
+      "como_corrigir": "Troque pela cor mais comum entre os vizinhos ou una a um grupo próximo. Mantenha brilho especular, olho e estrela.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "CLUSTER-TAMANHO",
+      "area": "cluster",
+      "nome": "Grupos de cor grandes o bastante",
+      "definicao": "Grupo (cluster) é um conjunto de pixels vizinhos da mesma cor. Muitos grupos minúsculos deixam a forma ruidosa.",
+      "como_medir": "Rotule os componentes de mesma cor (8 direções). Calcule a mediana do tamanho, sem contar dithering. Passa se a mediana for >= 4 px em sprite de até 32 px e >= 6 px acima disso (limites do projeto).",
+      "como_corrigir": "Junte faixas parecidas, reduza o número de tons e repita poucas formas de grupo.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2018/2/15/pixelblog-2-texture ; limite: heurística do projeto"
+    },
+    {
+      "id": "CLUSTER-QUADRADO",
+      "area": "cluster",
+      "nome": "Sem quadrado 2x2 acidental",
+      "definicao": "Um bloco 2x2 isolado parece um pixel gigante e quebra a escala da arte.",
+      "como_medir": "Conte componentes de mesma cor que sejam exatamente 2x2, 3x3 ou 4x4. Divida pelo total de componentes. Passa se for <= 5% (limite do projeto).",
+      "como_corrigir": "Tire ou acrescente um pixel num canto, ou desloque linhas vizinhas como tijolos.",
+      "fonte": "conceito: https://saint11.art/img/pixel-tutorials/Fundamentals2.gif ; limite: heurística do projeto"
+    },
+    {
+      "id": "AA-EXTERNO",
+      "area": "aa",
+      "nome": "Sem anti-aliasing para fora do sprite",
+      "definicao": "O AA mistura a borda com um fundo. Se o fundo muda, sobra uma franja.",
+      "como_medir": "Entrada: paleta com marcação das rampas por material. Olhe os pixels opacos que tocam transparência. Reprova se algum tiver alfa parcial ou cor que não pertença nem ao contorno nem à rampa do material vizinho.",
+      "como_corrigir": "Troque a franja pela cor de contorno ou pelo tom escuro do material. AA só entre partes internas.",
+      "fonte": "https://www.derekyu.com/makegames/pixelart.html ; https://pixelparmesan.com/anti-aliasing-fundamentals-for-pixel-artists"
+    },
+    {
+      "id": "AA-COMPRIMENTO",
+      "area": "aa",
+      "nome": "AA proporcional ao degrau",
+      "definicao": "Degrau longo pede AA longo. AA de 1 px em degrau comprido só arredonda a ponta.",
+      "como_medir": "Entrada: máscara de AA. Para cada segmento, calcule comprimento_AA / comprimento_do_degrau. Passa se ficar entre 0,25 e 0,6 em 80% dos segmentos (limites do projeto).",
+      "como_corrigir": "Estique o AA até perto da metade do degrau ou remova-o quando o degrau tem 1 ou 2 px.",
+      "fonte": "conceito: https://pixelparmesan.com/anti-aliasing-fundamentals-for-pixel-artists ; limite: heurística do projeto"
+    },
+    {
+      "id": "AA-VALOR",
+      "area": "aa",
+      "nome": "Tom do AA entre as duas cores",
+      "definicao": "O pixel de AA representa a fração da célula coberta pela linha. Seu brilho fica entre o da linha e o do fundo.",
+      "como_medir": "Entrada: máscara de AA. Em OKLab, t = (L_aa - L_fundo) / (L_linha - L_fundo). Passa se t estiver entre 0,2 e 0,8 (limites do projeto).",
+      "como_corrigir": "Escolha na própria paleta a cor de brilho mais próximo do valor pedido. O matiz importa menos que o brilho.",
+      "fonte": "conceito: https://pixelparmesan.com/anti-aliasing-fundamentals-for-pixel-artists ; limite: heurística do projeto"
+    },
+    {
+      "id": "AA-ALINHADO",
+      "area": "aa",
+      "nome": "AA que não termina junto com a linha",
+      "definicao": "Quando o segmento de AA começa e termina nas mesmas colunas do degrau, vira uma segunda linha e engrossa o traço.",
+      "como_medir": "Entrada: máscara de AA. Para cada segmento, compare os extremos com os do degrau paralelo vizinho. Reprova o segmento se os dois extremos coincidirem. Passa se houver menos de 5% de reprovados (limite do projeto).",
+      "como_corrigir": "Encurte o AA de um lado para que só encoste na junção entre degraus.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "DITHER-AREA",
+      "area": "dithering",
+      "nome": "Dithering não domina o sprite",
+      "definicao": "Se o padrão cobre perto de metade da peça, falta uma cor na paleta.",
+      "como_medir": "Marque janelas 4x4 com duas cores em alternância regular (50% ou 25%). Divida a área marcada pela área opaca. Passa se for <= 25% em sprite e <= 60% em fundo (limites do projeto).",
+      "como_corrigir": "Acrescente um tom intermediário e use o padrão só na transição entre faixas.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "DITHER-CONTRASTE",
+      "area": "dithering",
+      "nome": "Par de cores próximo no dithering",
+      "definicao": "Quanto maior a diferença de brilho entre as duas cores, mais o xadrez aparece como textura.",
+      "como_medir": "Para cada área de dithering, calcule a diferença de L (OKLab) entre as duas cores. Passa se for <= 0,16 (limite do projeto). Não se aplica a arte de 1 bit.",
+      "como_corrigir": "Use cores vizinhas da rampa ou acrescente faixas intermediárias com o mesmo padrão.",
+      "fonte": "conceito: https://pixelparmesan.com/blog/dithering-for-pixel-artists ; limite: heurística do projeto"
+    },
+    {
+      "id": "DITHER-SPRITE-PEQUENO",
+      "area": "dithering",
+      "nome": "Sem dithering em sprite pequeno ou animado",
+      "definicao": "Em poucos pixels o padrão vira ruído, e em animação ele treme.",
+      "como_medir": "Entradas: altura do sprite e se é animado. Se altura <= 32 px ou animado, a área de dithering (ver DITHER-AREA) deve ser 0, exceto em arte de 1 bit.",
+      "como_corrigir": "Troque por faixas de cor lisa com mais um tom.",
+      "fonte": "conceito: https://pixelparmesan.com/blog/dithering-for-pixel-artists ; limite: heurística do projeto"
+    },
+    {
+      "id": "BANDING-ABRACO",
+      "area": "banding",
+      "nome": "Faixa que abraça o contorno",
+      "definicao": "Uma fileira de cor acompanha o contorno com o mesmo comprimento, revela a grade e engrossa a borda.",
+      "como_medir": "Para cada par de fileiras paralelas e vizinhas de cores diferentes, compare os extremos. Conte pares com os dois extremos iguais e comprimento >= 3 px. Passa se forem menos de 5% dos pares (limite do projeto).",
+      "como_corrigir": "Desloque um dos extremos em 1 ou 2 px, ou funda a faixa com a cor vizinha.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "BANDING-ESCADA",
+      "area": "banding",
+      "nome": "Degraus alinhados entre faixas de cor",
+      "definicao": "Quando as faixas de sombra sobem a escada nos mesmos pontos, o olho vê blocos grossos em vez de volume.",
+      "como_medir": "Para duas fronteiras de faixa vizinhas, liste as posições x onde cada uma muda de linha. Calcule a fração de posições em comum. Passa se for <= 40% (limite do projeto).",
+      "como_corrigir": "Quebre o alinhamento: desloque os degraus de uma das faixas em metade do comprimento do degrau.",
+      "fonte": "conceito: https://saint11.art/img/pixel-tutorials/Alignment.png ; limite: heurística do projeto"
+    },
+    {
+      "id": "BANDING-PULA-UM",
+      "area": "banding",
+      "nome": "Faixa que pula um pixel e ainda parece faixa",
+      "definicao": "Duas fileiras com extremos iguais, separadas por uma única fileira de outra cor, ainda são lidas como banding.",
+      "como_medir": "Compare os extremos das fileiras de mesma cor separadas por 1 px. Conte pares com os dois extremos iguais e comprimento >= 3 px. Passa se forem menos de 5% (limite do projeto).",
+      "como_corrigir": "Mude o comprimento de uma das fileiras ou retire a do meio.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "BANDING-45",
+      "area": "banding",
+      "nome": "Diagonais de 45 graus empilhadas",
+      "definicao": "Faixas de 1 px a 45 graus, encostadas umas nas outras, formam uma diagonal grossa e serrilhada.",
+      "como_medir": "Conte sequências de 3 ou mais diagonais 1:1 vizinhas, de cores diferentes, com os mesmos pontos inicial e final. Passa se não houver nenhuma com comprimento >= 4 px (limite do projeto).",
+      "como_corrigir": "Varie a largura das faixas ou desloque o início de uma delas.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "LUZ-PILLOW",
+      "area": "luz",
+      "nome": "Sem sombra em almofada (pillow shading)",
+      "definicao": "O brilho sobe da borda para o centro em anéis, como se a luz viesse de lugar nenhum.",
+      "como_medir": "Por região de material: r1 = correlação entre L e distância à borda; r2 = correlação entre L e a posição projetada na direção da luz. Entrada: direção da luz declarada. Reprova se r1 > 0,7 e r2 < 0,3 (limites do projeto).",
+      "como_corrigir": "Escolha a direção da luz e desloque a área clara para esse lado. Deixe a borda oposta com sombra e luz rebatida.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "LUZ-DIRECAO",
+      "area": "luz",
+      "nome": "Mesma direção de luz em todos os sprites",
+      "definicao": "Todos os elementos da cena recebem luz do mesmo lado.",
+      "como_medir": "Entrada: ângulo da luz declarado. Em cada região de material, trace o vetor do centro dos 30% mais escuros ao centro dos 30% mais claros. Faça a média ponderada pela área. Passa se o desvio for <= 45 graus (limite do projeto).",
+      "como_corrigir": "Repinte as faixas do sprite que diverge. Não espelhe sprites com luz lateral sem repintar.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2018/6/15/pixelblog-6-light-and-shadow ; limite: heurística do projeto"
+    },
+    {
+      "id": "LUZ-SOMBRA-PROJETADA",
+      "area": "luz",
+      "nome": "Sombras projetadas com ângulo e escala únicos",
+      "definicao": "Sob a mesma luz, todas as sombras caem no mesmo ângulo e crescem na mesma proporção da altura.",
+      "como_medir": "Entradas: por objeto, ponto de apoio, altura e máscara da sombra. Calcule o ângulo do apoio à ponta da sombra e a razão comprimento/altura. Passa se o desvio-padrão for <= 5 graus e <= 10% (limites do projeto).",
+      "como_corrigir": "Gere as sombras com linhas paralelas a partir dos cantos da base, todas com o mesmo ângulo e a mesma razão.",
+      "fonte": "conceito: https://pixelparmesan.com/blog/fundamentals-of-isometric-pixel-art ; limite: heurística do projeto"
+    },
+    {
+      "id": "LUZ-CONTATO-SOLO",
+      "area": "luz",
+      "nome": "Sem linha preta entre o objeto e o chão",
+      "definicao": "Contorno escuro na base faz o objeto parecer colado por cima do cenário ou flutuando.",
+      "como_medir": "Entrada: linha de base (y do apoio) e cor de contorno. Na última linha opaca do objeto, meça a fração de pixels na cor de contorno. Passa se for <= 40% (limite do projeto).",
+      "como_corrigir": "Remova ou clareie o contorno na base e ponha sombra de contato no chão.",
+      "fonte": "conceito: https://androidarts.com/pixtut/pixelart.htm ; limite: heurística do projeto"
+    },
+    {
+      "id": "LUZ-FAIXA-VALOR",
+      "area": "luz",
+      "nome": "Faixa de brilho ampla",
+      "definicao": "Pouca diferença entre claro e escuro deixa o sprite chapado.",
+      "como_medir": "Calcule L (OKLab) nos percentis 5 e 95 dos pixels opacos. Passa se a diferença for >= 0,45 em personagem e >= 0,25 em plano de fundo distante (limites do projeto).",
+      "como_corrigir": "Escureça a sombra e clareie a luz sem mexer nos tons médios. Veja a imagem em cinza para conferir.",
+      "fonte": "conceito: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 ; limite: heurística do projeto"
+    },
+    {
+      "id": "LUZ-ATMOSFERA",
+      "area": "luz",
+      "nome": "Planos distantes perdem contraste e cor",
+      "definicao": "Quanto mais longe, menos saturação e contraste e mais parecida com o céu fica a cor.",
+      "como_medir": "Entrada: camadas ordenadas da mais próxima à mais distante e a cor média do céu no horizonte. Para cada camada, calcule croma média, desvio de L e distância OKLab até a cor do céu. Passa se as três medidas caírem de uma camada para a seguinte, com tolerância de 5% (limite do projeto).",
+      "como_corrigir": "Misture as cores da camada distante com a cor do horizonte e reduza o número de tons.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2018/11/16/pixelblog-11-landscape-pixeling ; limite: heurística do projeto"
+    },
+    {
+      "id": "LUZ-NORMAL-UNITARIA",
+      "area": "luz",
+      "nome": "Mapa de normais válido e alinhado",
+      "definicao": "Cada pixel do mapa guarda uma direção em RGB; (128,128,255) aponta para quem vê.",
+      "como_medir": "Entradas: folha de cor e folha de normais. Converta n = RGB/127,5 - 1 e calcule |n|. Passa se 95% dos pixels opacos tiverem |n| entre 0,95 e 1,05, se nz >= 0 e se as duas folhas tiverem o mesmo tamanho e a mesma máscara opaca.",
+      "como_corrigir": "Normalize cada vetor, regrave e exporte a folha de normais com a mesma disposição da folha de sprites.",
+      "fonte": "formato: https://ar5iv.labs.arxiv.org/html/2212.09692 ; alinhamento: https://www.gdquest.com/library/lighting_with_normal_maps ; limites: heurística do projeto"
+    },
+    {
+      "id": "COR-CICLO-FECHADO",
+      "area": "cor",
+      "nome": "Rampa de color cycling sem salto",
+      "definicao": "Na animação por troca de paleta, as cores do ciclo giram. O salto da última para a primeira aparece como piscada.",
+      "como_medir": "Entrada: índices do ciclo, em ordem. Calcule a distância OKLab entre cores vizinhas, incluindo última-primeira. Passa se a maior for <= 2 vezes a mediana (limite do projeto).",
+      "como_corrigir": "Feche a rampa indo e voltando (claro, médio, escuro, médio) ou acrescente passos intermediários.",
+      "fonte": "conceito: https://www.effectgames.com/effect/article-Old_School_Color_Cycling_with_HTML5.html ; limite: heurística do projeto"
+    },
+    {
+      "id": "COR-TOTAL",
+      "area": "paleta",
+      "nome": "Número de cores dentro do orçamento",
+      "definicao": "Poucas cores dão coesão e controle.",
+      "como_medir": "Conte cores únicas com alfa > 0. Orçamento padrão do projeto: 16 por sprite, 16 a 32 por cenário, 64 na tela inteira. Passa se couber no valor declarado para o recurso.",
+      "como_corrigir": "Funda cores quase iguais (COR-QUASE-IGUAIS) e compartilhe sombras e luzes entre rampas.",
+      "fonte": "referência de 15 cores por cena: https://www.slynyrd.com/blog/2026/5/27/pixelblog-62-landscape-backgrounds ; orçamento: heurística do projeto"
+    },
+    {
+      "id": "COR-PALETA-FECHADA",
+      "area": "paleta",
+      "nome": "Toda cor pertence à paleta",
+      "definicao": "Nenhum pixel pode ter cor fora da paleta oficial do recurso.",
+      "como_medir": "Entrada: paleta em hexadecimal. Conte pixels opacos cuja cor exata não está na lista. Passa se for 0.",
+      "como_corrigir": "Troque cada cor estranha pela mais próxima da paleta em OKLab e revise as áreas alteradas.",
+      "fonte": "conceito: https://www.derekyu.com/makegames/pixelart.html ; critério exato: heurística do projeto"
+    },
+    {
+      "id": "COR-RAMPA-MONOTONA",
+      "area": "cor",
+      "nome": "Rampa sempre mais clara",
+      "definicao": "Do escuro para o claro, cada cor da rampa tem de ser percebida como mais clara que a anterior.",
+      "como_medir": "Entrada: rampa ordenada. Calcule L (OKLab) de cada cor. Passa se L[i+1] > L[i] em toda a rampa.",
+      "como_corrigir": "Reordene ou ajuste o brilho. Confira em cinza, porque HSV engana: amarelo parece mais claro que azul com o mesmo V.",
+      "fonte": "https://pixelparmesan.com/blog/color-theory-for-pixel-artists-its-all-relative ; https://bottosson.github.io/posts/oklab/"
+    },
+    {
+      "id": "COR-RAMPA-PASSO",
+      "area": "cor",
+      "nome": "Passo de brilho legível entre tons",
+      "definicao": "Passo pequeno demais some; grande demais cria degrau duro.",
+      "como_medir": "Entrada: rampa ordenada. Calcule a diferença de L (OKLab) entre vizinhas. Passa se todas ficarem entre 0,07 e 0,25. Em paleta de 4 cores ou menos, aceite até 0,28. A faixa vem de 13 rampas publicadas (Sweetie 16, Endesga 32, DB32 e Game Boy).",
+      "como_corrigir": "Remova o tom do meio quando o passo for menor que 0,07. Acrescente um tom quando passar de 0,25.",
+      "fonte": "heurística do projeto (medição própria)"
+    },
+    {
+      "id": "COR-RAMPA-MATIZ",
+      "area": "cor",
+      "nome": "Matiz varia ao longo da rampa",
+      "definicao": "Uma rampa que só clareia e escurece parece cinza ou plástica. As luzes vão para o amarelo ou ciano e as sombras para o azul ou roxo.",
+      "como_medir": "Entrada: rampa de material colorido. Ignore tons com S <= 20%. Meça a variação de matiz HSV do primeiro ao último tom e entre vizinhos. Passa se for >= 15 graus no total e <= 60 graus por passo (limites do projeto). Trate como aviso, não como erro.",
+      "como_corrigir": "Gire o matiz de 10 a 20 graus por passo, na direção do amarelo ao clarear e do azul ao escurecer.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes ; limites: heurística do projeto (medição própria)"
+    },
+    {
+      "id": "COR-SV-ALTOS",
+      "area": "cor",
+      "nome": "Sem saturação e brilho máximos juntos",
+      "definicao": "Cor com saturação e brilho muito altos ao mesmo tempo cansa a vista e fura a composição.",
+      "como_medir": "Converta para HSV. Conte a área das cores com S > 90% e V > 90%. Passa se for <= 5% da área opaca, exceto em efeitos e luzes (limites do projeto).",
+      "como_corrigir": "Baixe a saturação dos tons claros e deixe o pico de saturação nos tons médios.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes ; limite: heurística do projeto"
+    },
+    {
+      "id": "COR-SATURACAO-PICO",
+      "area": "cor",
+      "nome": "Pico de saturação no meio da rampa",
+      "definicao": "O tom mais saturado fica nos médios. Pontas muito saturadas parecem artificiais.",
+      "como_medir": "Entrada: rampa ordenada com 4 ou mais tons e matiz médio fora dos verdes (70 a 170 graus). Ache o índice da maior croma OKLab. Passa se não for o tom mais claro nem o mais escuro. Nos verdes não se aplica: em Endesga 32 e DB32 o tom mais claro é o mais saturado.",
+      "como_corrigir": "Reduza a croma das pontas e reforce a do tom médio. Exceção: fogo, neon e magia.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes ; https://pixelparmesan.com/blog/color-theory-for-pixel-artists-its-all-relative ; exceção dos verdes: heurística do projeto (medição própria)"
+    },
+    {
+      "id": "COR-QUASE-IGUAIS",
+      "area": "paleta",
+      "nome": "Sem cores quase iguais",
+      "definicao": "Duas cores que o olho não separa gastam a paleta e sujam os grupos.",
+      "como_medir": "Calcule a distância OKLab entre todos os pares de cores usadas. Passa se nenhuma for menor que 0,05. Em cinco paletas publicadas (PICO-8, DB16, DB32, Endesga 32 e Sweetie 16), a menor distância medida foi 0,051.",
+      "como_corrigir": "Mantenha a cor mais usada, troque a outra por ela e revise olhos e brilhos.",
+      "fonte": "conceito: https://www.derekyu.com/makegames/pixelart2.html ; limite: heurística do projeto (medição própria)"
+    },
+    {
+      "id": "COR-SUBUTILIZADA",
+      "area": "paleta",
+      "nome": "Cada cor tem função",
+      "definicao": "Cor usada em um punhado de pixels costuma ser resto de conversão.",
+      "como_medir": "Para cada cor, calcule a fração da área opaca. Liste as que ficam abaixo de 0,3% e fora da lista protegida (olho, brilho, emblema). Passa se a lista estiver vazia (limite do projeto).",
+      "como_corrigir": "Troque pela cor vizinha da rampa ou promova a cor, usando-a em outros pontos da peça.",
+      "fonte": "conceito: https://www.derekyu.com/makegames/pixelart2.html ; limite: heurística do projeto"
+    },
+    {
+      "id": "COR-EXTREMOS",
+      "area": "cor",
+      "nome": "Rampa não termina em preto ou branco puros",
+      "definicao": "Preto e branco puros nas pontas de todas as rampas deixam a peça lavada ou suja.",
+      "como_medir": "Entrada: rampas por material. Conte rampas cuja ponta é #000000 ou #ffffff. Passa se for no máximo 1 rampa (limite do projeto).",
+      "como_corrigir": "Use um escuro colorido e um claro tingido pela luz. Reserve o branco para o brilho de metal, vidro e olho.",
+      "fonte": "conceito: https://androidarts.com/pixtut/pixelart.htm ; limite: heurística do projeto"
+    },
+    {
+      "id": "COR-ACENTO",
+      "area": "cor",
+      "nome": "Cor de destaque em pouca área",
+      "definicao": "A cor de destaque funciona porque é rara.",
+      "como_medir": "Entrada: lista das cores de destaque. Some a área delas e divida pela área total. Passa se ficar entre 5% e 20%.",
+      "como_corrigir": "Reduza o destaque ao ponto de interesse e troque o resto por cor neutra ou secundária.",
+      "fonte": "faixa de 10 a 20%: https://pixelparmesan.com/blog/color-theory-for-pixel-artists-its-all-relative ; mínimo de 5%: heurística do projeto"
+    },
+    {
+      "id": "COR-TESTE-CINZA",
+      "area": "cor",
+      "nome": "Figura separada do fundo em tons de cinza",
+      "definicao": "Se o personagem some quando a imagem perde a cor, o contraste de brilho não basta.",
+      "como_medir": "Entradas: máscara da figura e o fundo atrás dela. Compare o L médio de um anel de 2 px por dentro da silhueta com o de um anel de 4 px por fora. Passa se a diferença for >= 0,12 em 70% do contorno (limites do projeto).",
+      "como_corrigir": "Clareie ou escureça o fundo em volta, acrescente contorno escuro ou uma luz de recorte.",
+      "fonte": "conceito: https://www.derekyu.com/makegames/pixelart.html ; limite: heurística do projeto"
+    },
+    {
+      "id": "COR-CONSOLE-NES",
+      "area": "paleta",
+      "nome": "Limite de cor no estilo NES",
+      "definicao": "No NES, cada área 16x16 do cenário usa uma subpaleta de 3 cores mais a cor de fundo, e cada sprite usa 3 cores mais transparência.",
+      "como_medir": "Entrada: estilo declarado = NES. Divida o cenário em blocos 16x16 e conte cores: passa se forem <= 4 (com a de fundo). Nos sprites, passa se forem <= 3 opacas. Na tela inteira, <= 25.",
+      "como_corrigir": "Redistribua as cores por bloco ou sobreponha dois sprites para obter mais tons.",
+      "fonte": "https://en.wikipedia.org/wiki/List_of_video_game_console_palettes"
+    },
+    {
+      "id": "COR-CONSOLE-GB",
+      "area": "paleta",
+      "nome": "Limite de cor no estilo Game Boy",
+      "definicao": "O Game Boy original mostra 4 tons. Nos sprites, um deles é a transparência.",
+      "como_medir": "Entrada: estilo declarado = GB. Conte cores únicas: passa se forem <= 4 na tela e <= 3 opacas por sprite.",
+      "como_corrigir": "Quantize pelo brilho em 4 faixas e refaça os contornos com o tom mais escuro.",
+      "fonte": "https://en.wikipedia.org/wiki/List_of_video_game_console_palettes ; https://androidarts.com/pixtut/pixelart.htm"
+    },
+    {
+      "id": "CONTORNO-CONSISTENTE",
+      "area": "contorno",
+      "nome": "Mesmo estilo de contorno no conjunto",
+      "definicao": "Misturar sprites com contorno preto, colorido e sem contorno quebra a unidade visual.",
+      "como_medir": "Entrada: conjunto de sprites. Em cada um, meça a fração dos pixels de borda com L <= L_mínimo + 0,05. Passa se o desvio-padrão entre sprites for <= 0,15 (limite do projeto).",
+      "como_corrigir": "Escolha um estilo (preto, colorido, seletivo ou nenhum) e repasse a borda dos sprites que fogem dele.",
+      "fonte": "conceito: https://saint11.art/img/pixel-tutorials/Outlines.gif ; limite: heurística do projeto"
+    },
+    {
+      "id": "CAMERA-ISO-2-1",
+      "area": "camera",
+      "nome": "Linhas isométricas 2:1",
+      "definicao": "No isométrico de pixel art, as arestas do chão andam 2 px na horizontal a cada 1 px na vertical, o que dá 26,565 graus.",
+      "como_medir": "Entrada: projeção declarada = isométrica. Nas arestas entre 15 e 45 graus, calcule a fração de degraus de comprimento exatamente 2. Passa se for >= 90% (limite do projeto).",
+      "como_corrigir": "Redesenhe a aresta com degraus de 2 px. Não use 30 graus: o ritmo fica irregular.",
+      "fonte": "https://en.wikipedia.org/wiki/Isometric_video_game_graphics ; https://www.slynyrd.com/blog/2022/11/28/pixelblog-41-isometric-pixel-art ; limite: heurística do projeto"
+    },
+    {
+      "id": "TILE-DIMENSAO",
+      "area": "tile",
+      "nome": "Folha com dimensão múltipla do tile",
+      "definicao": "A folha precisa ser cortada em células inteiras.",
+      "como_medir": "Entradas: tamanho do tile T, margem m e espaçamento e. Passa se (largura - 2m + e) e (altura - 2m + e) forem divisíveis por (T + e), e se T for par.",
+      "como_corrigir": "Complete a folha com células vazias. Não reescale a imagem para caber.",
+      "fonte": "tamanhos usuais: https://www.slynyrd.com/blog/2019/8/27/pixelblog-20-top-down-tiles ; fórmula: conhecimento geral, sem fonte aberta"
+    },
+    {
+      "id": "TILE-COSTURA",
+      "area": "tile",
+      "nome": "Emenda invisível na repetição",
+      "definicao": "Ao repetir o tile, a passagem da última coluna para a primeira não pode ser mais forte que as passagens internas.",
+      "como_medir": "Entrada: eixos em que o tile se repete. Dc = diferença OKLab média entre a coluna final e a inicial; Di = média entre colunas vizinhas internas. Passa se Dc <= 1,3 * Di. Repita para as linhas (limite do projeto).",
+      "como_corrigir": "Desloque o tile em metade da largura e da altura, conserte a cruz que aparece no centro e desloque de volta.",
+      "fonte": "conceito: https://saint11.art/img/pixel-tutorials/Tiles.gif ; limite: heurística do projeto"
+    },
+    {
+      "id": "TILE-EQUILIBRIO",
+      "area": "tile",
+      "nome": "Peso visual uniforme",
+      "definicao": "Um ponto muito claro, escuro ou grande vira uma bolinha repetida por todo o mapa.",
+      "como_medir": "Monte um mosaico 3x3. Calcule o L médio em janelas de metade do tile. Passa se max - min <= 0,06 e se nenhum grupo de contraste alto ocupar mais de 12% do tile (limites do projeto).",
+      "como_corrigir": "Espalhe os detalhes, deixe grupos cruzarem a borda e guarde o detalhe forte para uma variante rara.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2019/8/27/pixelblog-20-top-down-tiles ; limite: heurística do projeto"
+    },
+    {
+      "id": "TILE-VARIANTE-BORDA",
+      "area": "tile",
+      "nome": "Variantes com bordas iguais",
+      "definicao": "Uma variante só muda o miolo. As bordas têm de encaixar em qualquer vizinho.",
+      "como_medir": "Compare as 4 bordas de 1 px de cada variante com as do tile mestre. Passa se forem idênticas, ou se todo par de vizinhos passar em TILE-COSTURA.",
+      "como_corrigir": "Copie as bordas do tile mestre e redesenhe só o centro.",
+      "fonte": "https://saint11.art/img/pixel-tutorials/Tiles.gif"
+    },
+    {
+      "id": "TILE-REPETICAO",
+      "area": "tile",
+      "nome": "Repetição quebrada por variantes",
+      "definicao": "Fileiras longas do mesmo tile mostram a grade.",
+      "como_medir": "Entrada: mapa de índices. Nas áreas de preenchimento, ache a maior sequência horizontal ou vertical do mesmo tile com detalhe forte. Passa se for <= 4 (limite do projeto). Tile liso não conta.",
+      "como_corrigir": "Crie ao menos uma variante para cada tile usado em fila e sorteie com peso, por exemplo 70/20/10.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles ; limite: heurística do projeto"
+    },
+    {
+      "id": "TILE-BLOB47",
+      "area": "tile",
+      "nome": "Conjunto blob completo",
+      "definicao": "O autotile de 8 vizinhos precisa de 47 tiles diferentes depois de ignorar os cantos sem efeito.",
+      "como_medir": "Entrada: tabela máscara -> tile, com pesos NO=1, N=2, NE=4, O=8, L=16, SO=32, S=64, SE=128. Gere as 256 máscaras, aplique TILE-MASCARA-CANTO e confira se as 47 resultantes têm tile.",
+      "como_corrigir": "Desenhe os que faltam ou monte-os com quartos de tile.",
+      "fonte": "https://www.boristhebrave.com/2013/07/14/tileset-roundup/ ; contagem conferida por script do projeto"
+    },
+    {
+      "id": "TILE-MASCARA-CANTO",
+      "area": "tile",
+      "nome": "Canto só conta com os dois lados",
+      "definicao": "No blob, um vizinho diagonal só importa quando os dois vizinhos retos ao lado dele também existem.",
+      "como_medir": "Entrada: máscara de 8 bits. Se faltar N ou O, zere NO; se faltar N ou L, zere NE; se faltar S ou O, zere SO; se faltar S ou L, zere SE. Passa se toda máscara usada no mapa já estiver nessa forma.",
+      "como_corrigir": "Aplique a limpeza dos cantos antes de consultar a tabela de tiles.",
+      "fonte": "https://www.boristhebrave.com/2013/07/14/tileset-roundup/"
+    },
+    {
+      "id": "TILE-DUAL16",
+      "area": "tile",
+      "nome": "Grade dupla com os 16 casos",
+      "definicao": "Na grade dupla, o tile desenhado fica deslocado em meia célula e depende só das 4 células de canto: 16 casos, contando o vazio.",
+      "como_medir": "Entrada: tabela índice -> tile, índice = NO + 2*NE + 4*SO + 8*SE. Passa se 1 a 15 tiverem tile e se as duas diagonais (6 e 9) tiverem desenho próprio.",
+      "como_corrigir": "Desenhe os casos que faltam. Com rotação permitida, bastam 5 peças mais o vazio.",
+      "fonte": "https://www.boristhebrave.com/2023/05/31/quarter-tile-autotiling/ ; https://www.spritecook.ai/blog/dual-grid-tilesets-explained ; https://excaliburjs.com/blog/Dual%20Tilemap%20Autotiling%20Technique"
+    },
+    {
+      "id": "TILE-ESPELHO-LUZ",
+      "area": "tile",
+      "nome": "Espelhar só com luz simétrica",
+      "definicao": "Tile espelhado troca o lado da luz.",
+      "como_medir": "Entradas: ângulo da luz e marca de espelhamento de cada tile no mapa. Se a luz tem componente horizontal, conte tiles espelhados na horizontal que reprovam em LUZ-DIRECAO. Passa se for 0.",
+      "como_corrigir": "Repinte a versão espelhada ou adote luz de cima para o conjunto.",
+      "fonte": "https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles"
+    },
+    {
+      "id": "TILE-TIJOLO",
+      "area": "tile",
+      "nome": "Tijolo que fecha a conta no tile",
+      "definicao": "Com rejunte de 1 px, a largura do tijolo mais 1 precisa dividir o tile.",
+      "como_medir": "Entradas: tile T e larguras w dos tijolos inteiros. Passa se T for divisível por (w + 1). Para T = 16: 15, 7, 3 ou 1.",
+      "como_corrigir": "Mude o tijolo para a medida válida mais próxima e desloque as fileiras alternadas em metade do módulo.",
+      "fonte": "https://www.slynyrd.com/blog/2023/7/21/pixelblog-45-bricks-walls-doors-and-more"
+    },
+    {
+      "id": "TILE-TOPO-PAREDE",
+      "area": "tile",
+      "nome": "Topo da parede mais claro que a frente",
+      "definicao": "Na vista 3/4 de cima, a face superior recebe mais luz. É isso que separa altura de chão.",
+      "como_medir": "Entrada: marcação dos tiles de topo e de frente. Compare o L médio: passa se L_topo - L_frente >= 0,06 (limite do projeto).",
+      "como_corrigir": "Suba um tom da rampa no topo ou desça um tom na frente.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2023/7/21/pixelblog-45-bricks-walls-doors-and-more ; limite: heurística do projeto"
+    },
+    {
+      "id": "TILE-SOMBRA-CURTA",
+      "area": "tile",
+      "nome": "Sombra de mapa com até 1 tile",
+      "definicao": "Sombras longas cruzam tiles e brigam entre si. No mapa, elas são curtas, qualquer que seja a altura da parede.",
+      "como_medir": "Entrada: camada de sombras. Meça a extensão de cada mancha a partir da base do objeto. Passa se for <= 1 tile.",
+      "como_corrigir": "Troque por tiles de sombra universais em camada própria, à direita e um pouco para baixo.",
+      "fonte": "https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2 ; https://www.slynyrd.com/blog/2023/7/21/pixelblog-45-bricks-walls-doors-and-more"
+    },
+    {
+      "id": "TILE-ORDEM-Y",
+      "area": "tile",
+      "nome": "Ordem de desenho pelo pé",
+      "definicao": "Na vista de cima, quem tem o pé mais baixo na tela aparece na frente.",
+      "como_medir": "Entrada: objetos com y do ponto de apoio e ordem de desenho. Para cada par que se sobrepõe, passa se quem tem y maior for desenhado depois. Objeto no ar usa o y do contato no chão.",
+      "como_corrigir": "Ordene por y do apoio. Divida em partes os objetos grandes ou em arco.",
+      "fonte": "https://saint11.art/img/pixel-tutorials/TopDownTricks.gif"
+    },
+    {
+      "id": "TILE-FUNDO-DISCRETO",
+      "area": "tile",
+      "nome": "Fundo com menos contraste que a área de jogo",
+      "definicao": "O jogador precisa achar plataforma, inimigo e item sem procurar.",
+      "como_medir": "Entrada: camadas marcadas como fundo e jogo. Compare o desvio-padrão de L e a croma média. Passa se o fundo tiver <= 70% dos valores da camada de jogo nas duas medidas (limite do projeto).",
+      "como_corrigir": "Reduza saturação e contraste do fundo ou aproxime suas cores da névoa.",
+      "fonte": "conceito: https://www.slynyrd.com/blog/2026/5/27/pixelblog-62-landscape-backgrounds ; limite: heurística do projeto"
+    },
+    {
+      "id": "TILE-AGUA-PASSO",
+      "area": "tile",
+      "nome": "Brilho da água anda no máximo 1 px",
+      "definicao": "Na água parada, as ondas mudam de tamanho e quase não saem do lugar. Salto grande parece defeito.",
+      "como_medir": "Entrada: quadros do tile de água. Associe os grupos claros entre quadros vizinhos e meça o deslocamento do centro. Passa se for <= 1 px por quadro na camada de cima.",
+      "como_corrigir": "Anime o tamanho das formas e desloque só a camada de baixo, em velocidade constante.",
+      "fonte": "https://saint11.art/img/pixel-tutorials/Water.gif"
+    },
+    {
+      "id": "PARALLAX-INTEIRO",
+      "area": "parallax",
+      "nome": "Velocidade inteira que divide a largura",
+      "definicao": "Para o ciclo fechar sem tremor, cada camada anda um número inteiro de pixels por quadro, e esse número divide a largura do quadro.",
+      "como_medir": "Entradas: largura W da camada em repetição e velocidade v em px por quadro. Passa se v for inteiro >= 1 e W for divisível por v. Vale para animação pré-renderizada.",
+      "como_corrigir": "Escolha v entre os divisores de W. Para W = 96: 1, 2, 3, 4, 6, 8, 12, 16, 24, 32 e 48.",
+      "fonte": "https://www.slynyrd.com/blog/2019/11/12/pixelblog-23-parallax-scrolling"
+    },
+    {
+      "id": "PARALLAX-ORDEM",
+      "area": "parallax",
+      "nome": "Camada mais próxima anda mais rápido",
+      "definicao": "O fator de rolagem cresce com a proximidade. O jogo usa 1, a frente usa mais de 1 e a interface usa 0.",
+      "como_medir": "Entrada: camadas da mais distante à mais próxima, com fator f. Passa se f for estritamente crescente, com f = 1 na camada de jogo e f = 0 na interface.",
+      "como_corrigir": "Reatribua os fatores, por exemplo 0,1 / 0,25 / 0,5 / 1 / 1,3, e arredonde a posição final para pixel inteiro.",
+      "fonte": "https://saint11.art/img/pixel-tutorials/Parallax.gif ; valores de exemplo: heurística do projeto"
+    },
+    {
+      "id": "ANIM-CICLO-DIVISOR",
+      "area": "animacao",
+      "nome": "Ciclos internos cabem no ciclo total",
+      "definicao": "Se a cena repete a cada N quadros, todo ciclo menor precisa dividir N.",
+      "como_medir": "Entradas: total de quadros N e duração c de cada ciclo interno. Passa se N for divisível por c em todos.",
+      "como_corrigir": "Ajuste c para um divisor de N ou aumente N para o mínimo múltiplo comum.",
+      "fonte": "https://www.slynyrd.com/blog/2019/11/12/pixelblog-23-parallax-scrolling"
+    },
+    {
+      "id": "ANIM-PALETA-UNICA",
+      "area": "animacao",
+      "nome": "Mesma paleta em todos os quadros",
+      "definicao": "Paleta calculada quadro a quadro faz a cor piscar.",
+      "como_medir": "Compare o conjunto de cores de cada quadro com a paleta da animação. Passa se nenhum quadro tiver cor fora dela.",
+      "como_corrigir": "Calcule a paleta com todos os quadros juntos e requantize.",
+      "fonte": "https://pypi.org/project/proper-pixel-art/"
+    },
+    {
+      "id": "ANIM-AREA-PARADA",
+      "area": "animacao",
+      "nome": "Nada treme onde nada se move",
+      "definicao": "Dithering ou conversão refeita a cada quadro faz fervilhar a área parada.",
+      "como_medir": "Entrada: máscara da área que não se move entre dois quadros. Conte pixels que mudaram de cor dentro dela. Passa se for 0.",
+      "como_corrigir": "Use dithering ordenado preso ao objeto e reaproveite os pixels do quadro anterior nas partes paradas.",
+      "fonte": "conceito: https://en.wikipedia.org/wiki/Ordered_dithering ; critério: heurística do projeto"
+    },
+    {
+      "id": "UI-RES-BASE",
+      "area": "ui",
+      "nome": "Resolução base que serve às telas comuns",
+      "definicao": "A altura base deve dividir 1080, 1440 e 2160 para preencher a tela 16:9 sem barras.",
+      "como_medir": "Entrada: altura base Hb. Passa se 1080, 1440 e 2160 forem divisíveis por Hb. Exemplos: 180 e 360 passam; 216 e 270 falham em 1440.",
+      "como_corrigir": "Prefira 320x180 ou 640x360. Se ficar com outra, planeje barras ou área extra de cenário.",
+      "fonte": "https://ziva.sh/tools/pixel-perfect-resolution-calculator"
+    },
+    {
+      "id": "UI-CONTRASTE-TEXTO",
+      "area": "ui",
+      "nome": "Texto com contraste de 4,5:1",
+      "definicao": "Texto comum e elementos importantes precisam de 4,5:1 contra o fundo. Texto grande ou inativo aceita 3:1. O modo de alto contraste pede 7:1.",
+      "como_medir": "Contraste = (Y1 + 0,05) / (Y2 + 0,05), com Y = 0,2126 R + 0,7152 G + 0,0722 B em luz linear. Meça contra o pior pixel de fundo atrás do texto. Não arredonde: 4,47 reprova.",
+      "como_corrigir": "Escureça a caixa de fundo, clareie o texto ou acrescente contorno escuro de 1 px.",
+      "fonte": "limites: https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102 ; https://webaim.org/articles/contrast/ ; fórmula: conhecimento geral, sem fonte aberta"
+    },
+    {
+      "id": "UI-CONTRASTE-ELEMENTO",
+      "area": "ui",
+      "nome": "Ícone e controle com contraste de 3:1",
+      "definicao": "Botões, barras e ícones necessários para entender a tela precisam de 3:1 contra a cor vizinha, em todos os estados.",
+      "como_medir": "Entrada: elementos e seus estados. Calcule o contraste (fórmula de UI-CONTRASTE-TEXTO) entre a borda do elemento e o que está em volta. Passa se for >= 3 em cada estado.",
+      "como_corrigir": "Acrescente contorno claro e escuro ou mude o fundo do painel.",
+      "fonte": "https://webaim.org/articles/contrast/"
+    },
+    {
+      "id": "UI-ALTURA-TEXTO",
+      "area": "ui",
+      "nome": "Altura mínima do texto na tela",
+      "definicao": "Em 1080p, o texto deve ter 26 px em console e 18 px em PC. Em 4K, 52 e 36.",
+      "como_medir": "Entradas: altura da fonte em pixels de arte h, escala k e plataforma. Altura na tela = h * k. Passa se atingir o mínimo da plataforma e da resolução.",
+      "como_corrigir": "Aumente a fonte de arte, use escala maior para a interface ou desenhe o texto em alta resolução.",
+      "fonte": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101"
+    },
+    {
+      "id": "UI-COR-E-FORMA",
+      "area": "ui",
+      "nome": "Informação nunca só pela cor",
+      "definicao": "Estado, time ou raridade precisa de forma, ícone, padrão ou texto além da cor.",
+      "como_medir": "Entrada: conjunto de ícones que significam coisas diferentes. Reduza cada um a 2 tons pelo L médio e compare os pares. Passa se todo par diferir em >= 10% dos pixels (limite do projeto) ou tiver rótulo de texto.",
+      "como_corrigir": "Acrescente símbolo, borda ou padrão diferente para cada estado.",
+      "fonte": "conceito: https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 ; limite: heurística do projeto"
+    },
+    {
+      "id": "UI-LINHA-80",
+      "area": "ui",
+      "nome": "Até 80 caracteres por linha",
+      "definicao": "Linhas muito longas cansam e fazem o leitor se perder na volta.",
+      "como_medir": "Entrada: texto já quebrado em linhas. Conte os caracteres da linha mais longa. Passa se for <= 80. Confira também o espaço entre linhas: >= 1,5.",
+      "como_corrigir": "Estreite a caixa, aumente a fonte ou divida em páginas.",
+      "fonte": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101"
+    },
+    {
+      "id": "UI-9SLICE-ENCAIXE",
+      "area": "ui",
+      "nome": "Painel 9-slice que repete sem emenda",
+      "definicao": "As laterais e o centro do painel se repetem. Cada pedaço precisa encaixar em si mesmo e nos cantos.",
+      "como_medir": "Entrada: margens do corte. Aplique TILE-COSTURA às 4 laterais no sentido em que se repetem e ao centro nos dois sentidos. Passa se todos passarem e se o painel final tiver tamanho >= soma dos cantos.",
+      "como_corrigir": "Simplifique laterais e centro e leve o detalhe para os cantos. Use repetição em vez de esticar.",
+      "fonte": "https://saint11.art/img/pixel-tutorials/UI-9-Slice.gif ; https://en.wikipedia.org/wiki/9-slice_scaling"
+    },
+    {
+      "id": "UI-BARRA-HONESTA",
+      "area": "ui",
+      "nome": "Barra que não mente nas pontas",
+      "definicao": "Com vida acima de zero, a barra mostra ao menos 1 px. Ela só aparece cheia com o valor máximo.",
+      "como_medir": "Entradas: valor v, máximo m e largura útil w. Esperado: 0 se v = 0; w se v >= m; senão limite(arredonda(w * v / m), 1, w - 1). Passa se a largura desenhada for igual.",
+      "como_corrigir": "Troque a conta por essa fórmula e desenhe em pixels inteiros.",
+      "fonte": "heurística do projeto"
+    },
+    {
+      "id": "UI-ICONE-SILHUETA",
+      "area": "ui",
+      "nome": "Ícones com silhuetas diferentes",
+      "definicao": "Em 16 px, o jogador reconhece a forma antes do detalhe.",
+      "como_medir": "Entrada: ícones do mesmo inventário. Alinhe as máscaras pelo centro e calcule interseção/união de cada par de tipos diferentes. Passa se for <= 0,85 (limite do projeto).",
+      "como_corrigir": "Exagere o traço único do item, mude a pose ou a inclinação.",
+      "fonte": "conceito: https://saint11.art/img/pixel-tutorials/1-bit.gif ; limite: heurística do projeto"
+    },
+    {
+      "id": "UI-MEDIDOR-ORIENTACAO",
+      "area": "ui",
+      "nome": "Medidores na mesma orientação",
+      "definicao": "Misturar barras horizontais e verticais no mesmo painel atrapalha a comparação.",
+      "como_medir": "Entrada: retângulos dos medidores do painel. Passa se todos forem mais largos que altos ou todos mais altos que largos.",
+      "como_corrigir": "Alinhe os medidores no mesmo eixo, um sobre o outro, com a mesma origem.",
+      "fonte": "https://www.slynyrd.com/blog/2020/2/23/pixelblog-26-uxui-design-basics"
+    },
+    {
+      "id": "UI-PISCAR",
+      "area": "ui",
+      "nome": "Sem piscada rápida",
+      "definicao": "Piscadas rápidas em área grande incomodam e podem causar crise em pessoas fotossensíveis.",
+      "como_medir": "Entradas: quadros e tempo. Conte por segundo as inversões de L >= 0,1 em áreas acima de 10% da tela. Passa se houver no máximo 3 piscadas por segundo.",
+      "como_corrigir": "Troque a piscada por transição suave, reduza a área e ofereça opção para desligar.",
+      "fonte": "conceito: https://gameaccessibilityguidelines.com/full-list/ ; limite de 3 por segundo: conhecimento geral, sem fonte aberta"
+    },
+    {
+      "id": "CONV-GRADE-INTEIRA",
+      "area": "conversao",
+      "nome": "Escala inteira reversível",
+      "definicao": "Pixel art ampliada volta ao tamanho original e pode ser ampliada de novo sem mudar nenhum pixel.",
+      "como_medir": "Para cada divisor comum k de largura e altura, do maior ao menor: reduza por vizinho mais próximo, amplie por k e compare. O primeiro k com resultado idêntico é a escala interna. Se só k = 1 passar e a imagem tiver mais de 256 cores, rode CONV-GRADE-FRACIONARIA.",
+      "como_corrigir": "Guarde a versão reduzida como arquivo-fonte.",
+      "fonte": "https://www.mdpi.com/2076-3417/16/5/2314"
+    },
+    {
+      "id": "CONV-GRADE-FRACIONARIA",
+      "area": "conversao",
+      "nome": "Grade com fator quebrado",
+      "definicao": "A imagem tem células visíveis, mas de tamanho não inteiro, porque foi redimensionada ou gerada por IA.",
+      "como_medir": "1) Some |I(x+1) - I(x)| por coluna e refine o período P de 2 a 24 px em passos de 0,01. 2) Calcule o espectro 2D do brilho: pico com fx = fy indica xadrez de dithering, e a célula é 1 / (2 * fx). 3) Célula menor que 2 px aparece no passo 1 como P/(P-1), um período falso. Se os dois passos discordarem, vale o espectro, desde que passe em CONV-MOIRE. Reprova se |P - arredonda(P)| > 0,02 (limite do projeto).",
+      "como_corrigir": "Se P >= 2, refaça a grade com P decimal, pegue uma cor por célula pela maioria, quantize e limpe. Se P < 2, não há amostras suficientes por célula: peça o original ou converta como imagem HD, em resolução menor.",
+      "fonte": "conceito: https://github.com/theamusing/perfectPixel ; https://pypi.org/project/proper-pixel-art/ ; espectro e limites: heurística do projeto (medição própria)"
+    },
+    {
+      "id": "CONV-VARIANCIA-CELULA",
+      "area": "conversao",
+      "nome": "Uma cor por célula",
+      "definicao": "Dentro de cada célula da grade só pode existir uma cor.",
+      "como_medir": "Entradas: período P e fase. Em cada célula, meça a fração de pixels iguais à cor mais comum. Passa se a média for 100% em arte limpa. Em arte suja, compare P/2, P e 2P e fique com o maior período que mantenha a média >= 80% depois de quantizar (limite do projeto).",
+      "como_corrigir": "Troque a célula inteira pela cor vencedora. Se 2P venceu e os olhos sumiram, use P.",
+      "fonte": "https://www.mdpi.com/2076-3417/16/5/2314 ; https://pypi.org/project/proper-pixel-art/ ; limite: heurística do projeto"
+    },
+    {
+      "id": "CONV-MOIRE",
+      "area": "conversao",
+      "nome": "Sem moiré depois de refazer a grade",
+      "definicao": "Se a grade foi medida errado, as áreas de dithering viram blocos lisos claros e escuros, em xadrez grande. O padrão certo alterna célula a célula.",
+      "como_medir": "Entradas: imagem original, período P e uma área com dithering. Leia o centro das células e calcule alt(P) = fração de trios vizinhos em que o brilho sobe e desce, ou desce e sobe. Passa se alt(P) >= metade de alt(P/2) (limite do projeto). Na referência paisagem.png: 0,57 com célula de 1,46 px e 0,07 com 3,18 px.",
+      "como_corrigir": "Teste P/(P-1), que é a célula verdadeira quando ela tem menos de 2 px, e P/2. Este teste separa o período falso do certo, mas não distingue valores próximos, como 1,59 e 1,46. Para o valor fino, use o pico do espectro 2D.",
+      "fonte": "heurística do projeto (medição própria)"
+    },
+    {
+      "id": "CONV-COR-NOVA",
+      "area": "conversao",
+      "nome": "Escalar ou girar não cria cor",
+      "definicao": "Nenhuma operação de escala, rotação ou recorte pode acrescentar cores à paleta.",
+      "como_medir": "Entradas: imagem antes e depois. Passa se o conjunto de cores do depois estiver contido no do antes.",
+      "como_corrigir": "Refaça com vizinho mais próximo, Scale2x ou RotSprite. Não use filtro bilinear, bicúbico, hqx ou xBR.",
+      "fonte": "https://en.wikipedia.org/wiki/Pixel-art_scaling_algorithms ; https://www.mdpi.com/2076-3417/16/5/2314"
+    },
+    {
+      "id": "CONV-AA-AUTOMATICO",
+      "area": "conversao",
+      "nome": "Sem borda suavizada por filtro",
+      "definicao": "Redução suave deixa em toda borda um pixel que é a média dos dois lados.",
+      "como_medir": "Nos pixels de borda (diferença OKLab >= 0,15 entre vizinhos opostos), conte os que ficam a menos de 0,03 da média desses vizinhos. Passa se forem <= 10% (limites do projeto).",
+      "como_corrigir": "Quantize para a paleta e escolha um dos dois lados para cada pixel. Depois acrescente AA à mão onde fizer falta.",
+      "fonte": "conceito: https://www.mdpi.com/2076-3417/16/5/2314 ; limite: heurística do projeto"
+    },
+    {
+      "id": "CONV-DENSIDADE-COR",
+      "area": "conversao",
+      "nome": "Proporção entre cores e pixels",
+      "definicao": "Imagem HD disfarçada tem muito mais cores do que pixel art do mesmo tamanho.",
+      "como_medir": "Em imagem 1:1, calcule cores únicas / pixels opacos. Suspeite acima de 5% ou acima de 256 cores (limites do projeto). A referência paisagem.png dá 182.453 / 424.880 = 43% e reprova.",
+      "como_corrigir": "Regradeie e quantize antes de usar.",
+      "fonte": "heurística do projeto (medição própria)"
+    },
+    {
+      "id": "CONV-PROPORCAO",
+      "area": "conversao",
+      "nome": "Proporção preservada",
+      "definicao": "A conversão não pode achatar nem esticar o assunto.",
+      "como_medir": "Entradas: recorte de origem e tamanho final. Compare largura/altura dos dois. Passa se a diferença for <= 3% (limite do projeto).",
+      "como_corrigir": "Ajuste a largura ou a altura final em 1 px, ou mude o recorte.",
+      "fonte": "conceito: https://cragl.cs.gmu.edu/pixelate/gerstner_thesis.pdf ; limite: heurística do projeto"
+    }
+  ]
+}

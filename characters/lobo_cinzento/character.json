@@ -1,0 +1,8 @@
+{
+ "nome": "Lobo cinzento",
+ "tipo": "bicho",
+ "pedido": "lobo cinza de olhos amarelos",
+ "ordem": 5,
+ "acoes": "idle,walk,run,attack,hurt,death",
+ "nota": "Feito desta frase: “lobo cinza de olhos amarelos”."
+}

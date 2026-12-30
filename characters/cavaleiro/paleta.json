@@ -1,0 +1,10 @@
+{
+  "nota": "Paleta desenhada para o cavaleiro: ouro com sombra vinho, aco azulado e veludo. Indices comecam em 1.",
+  "colors": ["#0d0b14", "#2b1420", "#5a2a22", "#8d4f24", "#c4812f", "#eab54c", "#fbe392", "#fffadb",
+             "#1a2032", "#333d55", "#566780", "#8799a8", "#c3d0d2", "#5f1528", "#a02638", "#dc574c"],
+  "ramps": [
+    {"name": "ouro", "idx": [1, 2, 3, 4, 5, 6, 7, 8]},
+    {"name": "aco", "idx": [1, 9, 10, 11, 12, 13, 8]},
+    {"name": "veludo", "idx": [1, 2, 14, 15, 16]}
+  ]
+}

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelForce: galeria</title>
+<style>
+:root{
+  --fundo:#0f0c16;--painel:#181730;--painel2:#232145;--linha:#3b3666;--texto:#fbf6e4;--suave:#b8b5cf;
+  --ouro:#ecaa44;--verde:#a5c8a2;--vermelho:#f0897d;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+  --canto:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:var(--mono);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.5rem}h2{font-size:1.35rem}h3{font-size:1rem}
+a{color:var(--ouro)}
+.topo,main{max-width:1500px;margin:0 auto;padding:0 20px}
+.topo{padding-top:28px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+.topo p{margin:4px 0 0;color:var(--suave);max-width:65ch}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.barra{position:sticky;top:0;z-index:5;background:var(--painel);border-block:2px solid var(--linha)}
+.barra>div{max-width:1500px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:.9rem}
+.barra label,.grupo{display:flex;align-items:center;gap:8px}
+.barra output{font-family:var(--mono);min-width:3.2em}
+input[type=range]{accent-color:var(--ouro);width:110px}
+input[type=checkbox]{accent-color:var(--ouro);width:18px;height:18px}
+.botao{font:inherit;font-weight:600;color:var(--texto);background:var(--painel2);border:0;padding:7px 14px;cursor:pointer;clip-path:var(--canto)}
+.botao:hover{background:var(--linha)}
+.botao.forte{background:var(--ouro);color:#1a1020;min-width:92px}
+.botao.forte:hover{background:#f6d965}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.botao:focus-visible{outline-offset:-4px;outline-color:#fff}
+.fundos button{width:28px;height:28px;border:2px solid var(--linha);padding:0;cursor:pointer}
+.fundos button[aria-pressed=true]{border-color:var(--ouro);box-shadow:0 0 0 2px var(--ouro)}
+main{padding-bottom:64px}
+section.p{padding-top:36px;scroll-margin-top:70px}
+.cab{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:14px}
+.cab .dado{color:var(--suave);font-size:.9rem}
+.apresenta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.9fr);gap:16px;margin-bottom:18px}
+figure{margin:0;display:flex;flex-direction:column}
+figcaption{color:var(--suave);font-size:.85rem;padding-top:8px}
+.quadro{background:var(--painel);clip-path:var(--canto);padding:16px;min-width:0}
+.palco{flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:120px;padding:10px;overflow:hidden}
+.original{align-items:center}
+.apresenta.cena{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apresenta.cena .cores{grid-column:1/-1}.apresenta.cena img{max-height:none}
+.original img{max-width:100%;max-height:420px;object-fit:contain}
+.sprite img{image-rendering:pixelated;max-width:100%;height:auto}
+canvas{image-rendering:pixelated;max-width:100%;display:block}
+.fundo-escuro{background:#26243a}.fundo-claro{background:#d9d3c0}.fundo-grama{background:#4f7346}.fundo-preto{background:#000}
+.fundo-xadrez{background:repeating-conic-gradient(#5b5a66 0 25%,#474652 0 50%) 0 0/16px 16px}
+.rampa{display:flex;align-items:center;gap:10px;margin-top:8px}
+.rampa span{font:.8rem var(--mono);color:var(--suave);width:7.5em;overflow-wrap:anywhere}
+.rampa div{display:flex;flex:1;min-width:0}
+.rampa i{flex:1;max-width:30px;height:24px;box-shadow:inset 0 0 0 1px #ffffff33}
+.acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.acoes.larga{grid-template-columns:repeat(auto-fill,minmax(min(100%,620px),1fr))}
+.acoes{grid-auto-flow:dense}.acoes .dupla{grid-column:span 2}.acoes.inteira{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.acoes .dupla{grid-column:auto}}
+.sub{margin:26px 0 12px;color:var(--ouro)}
+.bussola{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.bussola .botao{min-width:42px;font-family:var(--mono)}.bussola [aria-pressed=true]{background:var(--ouro);color:#1a1020}
+.veste{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.5fr);gap:16px;margin:0 0 18px}.veste .palco{min-height:300px}
+.veste .opcoes{display:flex;flex-direction:column;gap:12px}.veste .opcoes label{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.veste .prontos{display:flex;flex-wrap:wrap;gap:6px}
+select{font:inherit;color:var(--texto);background:var(--painel2);border:2px solid var(--linha);padding:6px 8px;min-width:0;width:100%}
+@media(max-width:760px){.veste{grid-template-columns:minmax(0,1fr)}}
+.info.solta{margin:4px 0 14px;font-size:.95rem;max-width:75ch}.imagens{margin-top:16px}.imagens .original img{max-height:none}
+.cartao{display:flex;flex-direction:column;gap:10px}
+.cartao .palco{padding:8px;min-height:140px}
+.linha{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.nota{font:600 .8rem var(--mono);padding:3px 9px;clip-path:var(--canto);white-space:nowrap;background:var(--verde);color:#10180f}
+.nota.media{background:var(--ouro);color:#1a1020}.nota.baixa{background:var(--vermelho);color:#22090a}
+.info{color:var(--suave);font-size:.85rem;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.trilha{display:flex;gap:2px;height:20px}
+.trilha button{flex:1 1 0;min-width:0;border:0;padding:0;background:var(--linha);cursor:pointer;position:relative}
+.trilha button:hover{background:#6a63a3}
+.trilha button.ativo{background:var(--ouro)}
+.trilha button.evento::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;background:var(--texto)}
+.trilha button.ativo.evento::after{background:#1a1020}
+details{font-size:.85rem;color:var(--suave)}
+summary{cursor:pointer}
+details ul{margin:6px 0 0;padding-left:18px}
+.falhas{border-left:4px solid var(--vermelho);background:#2a1620;padding:10px 14px;margin:0 0 16px;font-size:.9rem;overflow-wrap:anywhere}
+.falhas ul{margin:4px 0 0;padding-left:18px}
+.vazio{color:var(--suave);padding:40px 0}
+@media(max-width:1000px){.apresenta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apresenta .cores{grid-column:1/-1}}
+@media(max-width:620px){.apresenta.cena{grid-template-columns:minmax(0,1fr)}.topo,main,.barra>div{padding-inline:14px}.apresenta{grid-template-columns:minmax(0,1fr)}.barra>div{gap:8px 14px}input[type=range]{width:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo"><div><h1>PixelForce</h1><p id="resumo"></p></div><nav id="indice" aria-label="Seções"></nav></header>
+<div class="barra" role="toolbar" aria-label="Controles das animações"><div>
+  <div class="grupo">
+    <button class="botao forte" id="tocar" type="button">Pausar</button>
+    <button class="botao" id="antes" type="button" title="Quadro anterior (seta esquerda)">Voltar 1</button>
+    <button class="botao" id="depois" type="button" title="Próximo quadro (seta direita)">Avançar 1</button>
+  </div>
+  <label>Velocidade <input id="vel" type="range" min="0.1" max="2" step="0.1" value="1"><output id="velv">1,0x</output></label>
+  <label>Zoom <input id="zoom" type="range" min="1" max="8" step="1" value="3"><output id="zoomv">3x</output></label>
+  <div class="grupo fundos" id="fundos" role="group" aria-label="Fundo"></div>
+  <label><input id="chao" type="checkbox"> Mostrar chão e eventos</label>
+</div></div>
+<main id="tudo"></main>
+<script type="application/json" id="dados">__DADOS__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("dados").textContent);
+const el = id => document.getElementById(id);
+const cria = (tag, attrs, ...filhos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "texto") e.textContent = v; else if (v != null) e.setAttribute(k, v);
+  }
+  e.append(...filhos.filter(f => f != null));
+  return e;
+};
+const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const num = (n, c) => n.toLocaleString("pt-BR", { maximumFractionDigits: c });
+const estado = { vel: 1, zoom: 3, parado: matchMedia("(prefers-reduced-motion: reduce)").matches, chao: false, fundo: "escuro" };
+const palcos = [], fixas = [];
+const TITULOS = { skill: "Magias em cena", luz: "A luz dando a volta", camera: "A mesma ação em outras câmeras", giro: "Uma volta inteira em torno do personagem" };
+const VOLTA = ["volume", "modelo3d", "bicho"];
+const NOMES = { capacete: "Capacete", peitoral: "Peitoral", calcas: "Calças", luvas: "Luvas", botas: "Botas", capa: "Capa", escudo: "Escudo", arma: "Arma" };
+// Nome de pasta (sem acento) como se escreve na tela.
+const ACENTOS = { aco: "aço", barbaro: "bárbaro", calcas: "calças", chapeu: "chapéu", dragao: "dragão" };
+const bonito = n => { const t = n.split("_").filter(Boolean).map(w => ACENTOS[w] || w).join(" "); return t[0].toUpperCase() + t.slice(1); };
+const SETAS = { s: "↓", se: "↘", e: "→", ne: "↗", n: "↑", no: "↖", o: "←", so: "↙" };
+const LARGAS = ["viva", "mapa", "paisagem"];
+// Ampliação sempre inteira: se não couber no zoom pedido, usa o maior inteiro que cabe.
+function ajusta() {
+  const util = e => { const s = getComputedStyle(e); return e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
+  const pw = palcos.map(p => util(p.c.parentElement)), fw = fixas.map(f => util(f.img.parentElement));
+  palcos.forEach((p, i) => { const w = p.a.recorte[2]; p.c.style.width = w * Math.max(1, Math.min(estado.zoom + (p.folga || 0), Math.floor(pw[i] / w))) + "px"; });
+  fixas.forEach((f, i) => {
+    const z = Math.max(1, Math.min(Math.floor(fw[i] / f.w), Math.floor(f.teto / f.h)));
+    f.img.style.width = f.w * z + "px";
+    f.leg.textContent = `Sprite nativo, ${f.w}x${f.h} px, ampliado ${z}x`;
+  });
+}
+
+function selo(nota) {
+  if (nota == null) return null;
+  return cria("span", { class: "nota" + (nota < 70 ? " baixa" : nota < 85 ? " media" : ""), texto: `lint ${nota}`, title: "Nota do lint, de 0 a 100" });
+}
+function desenha(p) {
+  if (p.pinta) { p.pinta(); return; }
+  const a = p.a, q = a.quadros[p.i], [rx, ry, rw, rh] = a.recorte, g = p.g;
+  g.clearRect(0, 0, rw, rh);
+  if (p.img.complete && p.img.naturalWidth) g.drawImage(p.img, q.x + rx, q.y + ry, rw, rh, 0, 0, rw, rh);
+  if (estado.chao) {
+    g.fillStyle = "#6fe3ff";
+    g.fillRect(0, a.pivot[1] - ry, rw, 1);
+    g.fillRect(a.pivot[0] - rx, a.pivot[1] - ry - 2, 1, 5);
+    g.fillStyle = "#ff4fd0";
+    for (const e of a.eventos) if (e.quadro === p.i) { g.fillRect(e.x - rx - 2, e.y - ry, 5, 1); g.fillRect(e.x - rx, e.y - ry - 2, 1, 5); }
+  }
+  if (p.marcado !== p.i) {
+    p.trilha.children[p.marcado]?.classList.remove("ativo");
+    p.trilha.children[p.i]?.classList.add("ativo");
+    p.marcado = p.i;
+  }
+}
+function avanca(p, dt) {
+  p.t += dt;
+  let mudou = false;
+  for (;;) {
+    const fim = p.i === p.a.quadros.length - 1;
+    // Ação sem loop segura o último quadro antes de recomeçar.
+    const dur = Math.max(16, p.a.quadros[p.i].ms) + (fim && !p.a.loop ? 700 : 0);
+    if (p.t < dur) break;
+    p.t -= dur;
+    p.i = fim ? 0 : p.i + 1;
+    mudou = true;
+  }
+  if (mudou) desenha(p);
+}
+function cartao(a, img, extra) {
+  const [, , w, h] = a.recorte;
+  const c = cria("canvas", { width: w, height: h, role: "img", "aria-label": `Animação ${a.nome}`, style: `width:${w}px` });
+  const trilha = cria("div", { class: "trilha", role: "group", "aria-label": `Quadros de ${a.nome}` });
+  const p = { a, img, g: c.getContext("2d"), i: 0, t: 0, trilha, marcado: -1, visivel: true, c };
+  a.quadros.forEach((q, i) => {
+    const ev = a.eventos.filter(e => e.quadro === i).map(e => e.nome);
+    const b = cria("button", { type: "button", style: `flex-grow:${Math.max(16, q.ms)}`, class: ev.length ? "evento" : "", title: `Quadro ${i + 1}: ${q.ms} ms${ev.length ? ". " + ev.join(", ") : ""}`, "aria-label": `Quadro ${i + 1}` });
+    b.addEventListener("click", () => { pausa(true); p.i = i; p.t = 0; desenha(p); });
+    trilha.append(b);
+  });
+  const ms = a.quadros.reduce((s, q) => s + q.ms, 0);
+  const dados = [pl(a.quadros.length, "quadro", "quadros"), `${ms} ms`, a.loop ? "em loop" : "uma vez"];
+  if (a.speed_px_s) dados.push(`${num(a.speed_px_s, 1)} px/s`);
+  const rep = (a.regras || []).filter(r => !r.ok);
+  palcos.push(p);
+  // Mesma escala para o personagem todo: ação larga ocupa duas colunas em vez de encolher.
+  // 109 = metade da área útil do cartão mais estreito (270 menos as margens de 16 e 10).
+  return cria("article", { class: "quadro cartao" + (w > 109 ? " dupla" : "") },
+    cria("div", { class: "palco", "data-fundo": "" }, c),
+    trilha,
+    cria("div", { class: "linha" }, cria("h3", { texto: a.nome }), selo(a.nota)),
+    cria("p", { class: "info", texto: dados.join(" · ") }),
+    extra ? cria("p", { class: "info", texto: extra }) : null,
+    a.origem ? cria("p", { class: "info", texto: `Movimento: ${a.origem}` }) : null,
+    rep.length ? cria("details", null, cria("summary", { texto: pl(rep.length, "regra reprovada", "regras reprovadas") }),
+      cria("ul", null, ...rep.map(r => cria("li", { texto: `${r.id}: ${num(r.valor, 2)} (limite ${num(r.limite, 2)})` })))) : null);
+}
+// Personagem em várias direções: os botões trocam a linha do sheet em todos os cartões da seção.
+function bussola(sec, dirs) {
+  const meus = [], g = cria("div", { class: "bussola", role: "group", "aria-label": "Direção do personagem" });
+  let auto = null;
+  const vai = k => {
+    meus.forEach(p => { p.a = p.vars[k]; p.i %= p.a.quadros.length; p.marcado = -1; desenha(p); });
+    g.querySelectorAll("[data-d]").forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+    g.dataset.k = k;
+  };
+  dirs.forEach((d, k) => {
+    const b = cria("button", { type: "button", class: "botao", "data-d": d.nome, title: `Direção ${d.nome}`, "aria-label": `Direção ${d.nome}`, texto: SETAS[d.nome] || d.nome });
+    b.addEventListener("click", () => { para(); vai(k); });
+    g.append(b);
+  });
+  const giro = cria("button", { type: "button", class: "botao", "aria-pressed": "false", texto: "Girar" });
+  const para = () => { clearInterval(auto); auto = null; giro.setAttribute("aria-pressed", "false"); };
+  giro.addEventListener("click", () => {
+    if (auto) return para();
+    giro.setAttribute("aria-pressed", "true");
+    auto = setInterval(() => vai((+g.dataset.k + 1) % dirs.length), 700);
+  });
+  g.append(giro);
+  sec.append(g);
+  return { vai, soma: (sh, img) => {
+    // Recorte comum às direções, para o boneco não pular ao girar.
+    const r = sh.acoes.map(a => a.recorte), x = Math.min(...r.map(q => q[0])), y = Math.min(...r.map(q => q[1]));
+    const rec = [x, y, Math.max(...r.map(q => q[0] + q[2])) - x, Math.max(...r.map(q => q[1] + q[3])) - y];
+    const vars = sh.acoes.map(a => ({ ...a, nome: sh.acao, recorte: rec }));
+    const c = cartao({ ...vars[0], nota: Math.min(...vars.map(a => a.nota)) }, img);
+    const p = palcos[palcos.length - 1];
+    p.vars = vars; meus.push(p);
+    return c;
+  } };
+}
+// Vestiário: empilha as camadas escolhidas na ordem que o conjunto manda para cada quadro.
+function vestiario(v, nome) {
+  const quadro = v.quadro, acoes = Object.keys(v.acoes), dirs = v.direcoes;
+  const cam = v.camadas.map(c => ({ ...c, imgs: {} }));
+  const peca = c => c.lado ? c.nome.slice(0, -2) : c.nome;
+  const slots = [...new Set(cam.slice(1).map(c => c.encaixe))].sort((a, b) => Object.keys(NOMES).indexOf(a) - Object.keys(NOMES).indexOf(b));
+  const esc = Object.fromEntries(slots.map(s => [s, ""])), sel = {};
+  cam.forEach(c => { if (c.usada && c.encaixe in esc) esc[c.encaixe] = peca(c); });
+  const c = cria("canvas", { width: quadro.w, height: quadro.h, role: "img", "aria-label": `${nome} com as peças escolhidas`, style: `width:${quadro.w}px` });
+  const g = c.getContext("2d");
+  const st = { acao: acoes.includes("walk") ? "walk" : acoes[0], dir: 0 };
+  const img = (k, a) => k.imgs[a] ||= Object.assign(new Image(), { src: k.folhas[a], onload: () => desenha(p) });
+  const p = { c, visivel: true, i: 0, t: 0, folga: 2, a: null, pinta() {
+    const o = v.ordens[v.acoes[st.acao].ordem[dirs[st.dir]][p.i]];
+    g.clearRect(0, 0, quadro.w, quadro.h);
+    for (const n of o) {
+      const k = cam[n];
+      if (n && esc[k.encaixe] !== peca(k)) continue;
+      const im = img(k, st.acao);
+      if (im.complete && im.naturalWidth) g.drawImage(im, p.i * quadro.w, st.dir * quadro.h, quadro.w, quadro.h, 0, 0, quadro.w, quadro.h);
+    }
+  } };
+  const troca = () => { const a = v.acoes[st.acao]; p.a = { recorte: [0, 0, quadro.w, quadro.h], quadros: a.ms.map(ms => ({ ms })), loop: a.loop, eventos: [], pivot: [v.pivot.x, v.pivot.y] }; p.i %= a.quadros; p.t = 0; desenha(p); };
+  const opcoes = cria("div", { class: "opcoes" });
+  const conj = [...new Set(cam.slice(1).map(c => c.conjunto).filter(Boolean))];
+  const veste = f => { slots.forEach(s => { const k = f(s); if (k !== undefined) { esc[s] = k; sel[s].value = k; } }); desenha(p); };
+  const prontos = cria("div", { class: "prontos", role: "group", "aria-label": "Conjuntos prontos" });
+  const botao = (t, f) => { const b = cria("button", { type: "button", class: "botao", texto: t }); b.addEventListener("click", f); prontos.append(b); };
+  if (conj.length > 1) conj.forEach(n => botao(bonito(n), () => veste(s => { const k = cam.find(c => c.conjunto === n && c.encaixe === s); return k && peca(k); })));
+  botao("Sem armadura", () => veste(s => ["arma", "escudo"].includes(s) ? undefined : ""));
+  if (conj.length > 1) botao("Sortear", () => veste(s => { const l = [...new Set(cam.filter(c => c.encaixe === s).map(peca))]; return l[Math.floor(Math.random() * l.length)]; }));
+  opcoes.append(prontos);
+  slots.forEach(s => {
+    const l = [...new Set(cam.filter(c => c.encaixe === s).map(peca))];
+    sel[s] = cria("select", null, cria("option", { value: "", texto: "Nada" }), ...l.map(n => cria("option", { value: n, texto: bonito(n) })));
+    sel[s].value = esc[s];
+    sel[s].addEventListener("change", e => { esc[s] = e.target.value; desenha(p); });
+    opcoes.append(cria("label", null, cria("span", { texto: NOMES[s] || s }), sel[s]));
+  });
+  const ac = cria("select", null, ...acoes.map(a => cria("option", { value: a, texto: a })));
+  ac.value = st.acao;
+  ac.addEventListener("change", e => { st.acao = e.target.value; troca(); });
+  opcoes.append(cria("label", null, cria("span", { texto: "Ação" }), ac));
+  const giro = cria("div", { class: "bussola", role: "group", "aria-label": "Direção no vestiário" });
+  dirs.forEach((d, k) => {
+    const b = cria("button", { type: "button", class: "botao", title: `Direção ${d}`, "aria-label": `Direção ${d}`, "aria-pressed": k === 0, texto: SETAS[d] || d });
+    b.addEventListener("click", () => { st.dir = k; [...giro.children].forEach((x, i) => x.setAttribute("aria-pressed", i === k)); desenha(p); });
+    giro.append(b);
+  });
+  giro.style.margin = 0;
+  opcoes.append(giro);
+  palcos.push(p);
+  troca();
+  return cria("div", { class: "veste" }, cria("div", { class: "quadro opcoes" }, opcoes), cria("div", { class: "quadro cartao" }, cria("div", { class: "palco", "data-fundo": "" }, c),
+    cria("p", { class: "info", texto: `${pl(cam.length, "camada", "camadas")}, ${quadro.w}x${quadro.h} px, todas na mesma grade e no mesmo pivô. O jogo troca uma peça trocando só o sheet dela.` })));
+}
+function carrega(uri) {
+  const img = new Image();
+  img.addEventListener("load", () => palcos.forEach(p => p.img === img && desenha(p)));
+  img.src = uri;
+  return img;
+}
+function falhas(l) {
+  return l && l.length ? cria("div", { class: "falhas" }, cria("strong", { texto: "O que não foi gerado" }), cria("ul", null, ...l.map(f => cria("li", { texto: f })))) : null;
+}
+function personagem(p, k) {
+  const s = cria("section", { class: "p", id: `p${k}` });
+  const dados = [];
+  if (p.sprite) dados.push(`${p.sprite.w}x${p.sprite.h} px`, pl(p.cores, "cor", "cores"));
+  if (p.arma) dados.push(`arma: ${p.arma}`);
+  if (p.luz) dados.push(`luz ${num(p.luz.az, 0)}°, ${num(p.luz.el, 0)}°, força ${num(p.luz.forca, 2)}`);
+  if (p.camera) dados.push(`câmera ${num(p.camera.yaw, 0)}°, ${num(p.camera.pitch, 0)}°`);
+  s.append(cria("div", { class: "cab" }, cria("h2", { texto: p.nome }), selo(p.nota), cria("span", { class: "dado", texto: dados.join(" · ") })));
+  const f = falhas(p.falhas);
+  if (f) s.append(f);
+  const ap = cria("div", { class: "apresenta" + (p.cena ? " cena" : "") });
+  if (p.original) ap.append(cria("figure", { class: "quadro" }, cria("div", { class: "palco original", "data-fundo": "" }, cria("img", { src: p.original, alt: `Imagem original de ${p.nome}` })), cria("figcaption", { texto: "Imagem original" })));
+  if (p.sprite) {
+    const img = cria("img", { src: p.sprite.uri, alt: `Sprite de ${p.nome}` }), leg = cria("figcaption");
+    const fig = cria("figure", { class: "quadro sprite" }, cria("div", { class: "palco original", "data-fundo": "" }, img), leg);
+    fixas.push({ img, leg, w: p.sprite.w, h: p.sprite.h, teto: p.cena ? Infinity : 420 });
+    ap.append(fig);
+  }
+  if (p.rampas && p.rampas.length) ap.append(cria("div", { class: "quadro cores" }, cria("h3", { texto: "Paleta em rampas" }),
+    ...p.rampas.map(r => cria("div", { class: "rampa" }, cria("span", { texto: r.nome }), cria("div", null, ...r.cores.map((c, i) => cria("i", { style: `background:${c}`, title: `${c}, índice ${r.idx[i]}` })))))));
+  // Mapa e paisagem gerados mostram a arte primeiro e a paleta depois.
+  const depois = p.cena && !p.sprite;
+  if (ap.childElementCount && !depois) s.append(ap);
+  if (p.nota_texto) s.append(cria("p", { class: "info solta", texto: p.nota_texto }));
+  if (p.vestiario) s.append(cria("h3", { class: "sub", texto: "Vestiário: troque uma peça por vez" }), vestiario(p.vestiario, p.nome));
+  let grade = null, tipo = null, bus = null;
+  for (const sh of p.sheets) {
+    const img = carrega(sh.uri);
+    if (sh.tipo !== tipo || !grade) {
+      tipo = sh.tipo;
+      if (TITULOS[tipo]) s.append(cria("h3", { class: "sub", texto: TITULOS[tipo] }));
+      if (VOLTA.includes(tipo)) bus = bussola(s, sh.direcoes);
+      grade = cria("div", { class: "acoes" + (LARGAS.includes(tipo) ? " inteira" : "") });
+      s.append(grade);
+    }
+    if (VOLTA.includes(tipo)) grade.append(bus.soma(sh, img)); else grade.append(...sh.acoes.map(a => cartao(a, img)));
+  }
+  if (bus) bus.vai(0);
+  if (p.imagens && p.imagens.length) {
+    const g = cria("div", { class: "acoes inteira imagens" });
+    p.imagens.forEach(i => {
+      const img = cria("img", { src: i.uri, alt: `${i.legenda}. ${p.nome}` });
+      g.append(cria("figure", { class: "quadro sprite" }, cria("div", { class: "palco original", "data-fundo": "" }, img), cria("figcaption", { texto: `${i.legenda}, ${i.w}x${i.h} px` })));
+      fixas.push({ img, leg: cria("i"), w: i.w, h: i.h, teto: Infinity });
+    });
+    s.append(g);
+  }
+  if (ap.childElementCount && depois) { ap.style.marginTop = "16px"; s.append(ap); }
+  return s;
+}
+
+const tudo = el("tudo"), indice = el("indice");
+D.personagens.forEach((p, k) => { tudo.append(personagem(p, k)); indice.append(cria("a", { href: `#p${k}`, texto: p.nome })); });
+if (D.efeitos.length) {
+  const s = cria("section", { class: "p", id: "efeitos" }, cria("div", { class: "cab" }, cria("h2", { texto: "Efeitos" }), cria("span", { class: "dado", texto: pl(D.efeitos.length, "animação", "animações") })));
+  const g = cria("div", { class: "acoes" });
+  D.efeitos.forEach(e => { const img = carrega(e.uri); e.acoes.forEach(a => g.append(cartao(a, img, e.descricao))); });
+  s.append(g);
+  tudo.append(s);
+  indice.append(cria("a", { href: "#efeitos", texto: "Efeitos" }));
+}
+if (!tudo.childElementCount) tudo.append(cria("p", { class: "vazio", texto: "Ainda não há nada gerado. Rode pixelforce demo e atualize esta página." }));
+const nAcoes = D.personagens.reduce((n, p) => n + p.sheets.reduce((m, s) => m + s.acoes.length, 0), 0);
+const conta = (...t) => D.personagens.filter(p => t.includes(p.tipo || "")).length;
+const nCenas = conta("cena", "paisagem"), nMapas = conta("mapa"), nUi = conta("ui");
+el("resumo").textContent = [pl(D.personagens.length - nCenas - nMapas - nUi, "personagem", "personagens"), nCenas ? pl(nCenas, "cenário", "cenários") : null, nMapas ? pl(nMapas, "mapa", "mapas") : null, nUi ? pl(nUi, "interface", "interfaces") : null, pl(nAcoes, "animação", "animações"), pl(D.efeitos.length, "efeito", "efeitos")].filter(Boolean).join(", ") + ". Cada pixel vem de uma paleta fechada, na resolução nativa.";
+
+function pausa(v) { estado.parado = v; el("tocar").textContent = v ? "Tocar" : "Pausar"; }
+function passo1(d) { pausa(true); palcos.forEach(p => { const n = p.a.quadros.length; p.i = (p.i + d + n) % n; p.t = 0; desenha(p); }); }
+function fundo(f) {
+  estado.fundo = f;
+  document.querySelectorAll("[data-fundo]").forEach(e => { e.classList.remove(...FUNDOS.map(x => "fundo-" + x[0])); e.classList.add("fundo-" + f); });
+  el("fundos").childNodes.forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+}
+const FUNDOS = [["escuro", "Escuro"], ["claro", "Claro"], ["grama", "Verde"], ["preto", "Preto"], ["xadrez", "Xadrez"]];
+FUNDOS.forEach(([f, n]) => {
+  const b = cria("button", { type: "button", class: "fundo-" + f, title: `Fundo ${n.toLowerCase()}`, "aria-label": `Fundo ${n.toLowerCase()}`, "data-f": f });
+  b.addEventListener("click", () => fundo(f));
+  el("fundos").append(b);
+});
+function zoom(z) { estado.zoom = z; el("zoom").value = z; el("zoomv").textContent = z + "x"; ajusta(); }
+el("tocar").addEventListener("click", () => pausa(!estado.parado));
+el("antes").addEventListener("click", () => passo1(-1));
+el("depois").addEventListener("click", () => passo1(1));
+el("vel").addEventListener("input", e => { estado.vel = +e.target.value; el("velv").textContent = estado.vel.toLocaleString("pt-BR", { minimumFractionDigits: 1 }) + "x"; });
+el("zoom").addEventListener("input", e => zoom(+e.target.value));
+el("chao").addEventListener("change", e => { estado.chao = e.target.checked; palcos.forEach(desenha); });
+let espera;
+addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(ajusta, 80); });
+addEventListener("keydown", e => {
+  if (e.target.closest("input,button,summary,a") && e.key === " ") return;
+  if (e.target.closest("input[type=range]")) return;
+  if (e.key === " ") { e.preventDefault(); pausa(!estado.parado); }
+  if (e.key === "ArrowLeft") passo1(-1);
+  if (e.key === "ArrowRight") passo1(1);
+});
+// 2x deixa quase toda ação caber no cartão na mesma escala; o que não couber usa 1x.
+zoom(2);
+fundo("escuro");
+pausa(estado.parado);
+palcos.forEach(desenha);
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(l => l.forEach(x => { const p = palcos.find(p => p.c === x.target); if (p) p.visivel = x.isIntersecting; }), { rootMargin: "200px" });
+  palcos.forEach(p => io.observe(p.c));
+}
+let antes = performance.now();
+requestAnimationFrame(function passo(agora) {
+  const dt = Math.min(100, agora - antes) * estado.vel;
+  antes = agora;
+  if (!estado.parado) for (const p of palcos) if (p.visivel) avanca(p, dt);
+  requestAnimationFrame(passo);
+});
+</script>
+</body>
+</html>

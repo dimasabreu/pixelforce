@@ -1,0 +1,71 @@
+{
+  "palette": {
+    "colors": [
+      "#0d0b14",
+      "#2b1420",
+      "#5a2a22",
+      "#8d4f24",
+      "#c4812f",
+      "#eab54c",
+      "#fbe392",
+      "#fffadb",
+      "#1a2032",
+      "#333d55",
+      "#566780",
+      "#8799a8",
+      "#c3d0d2",
+      "#5f1528",
+      "#a02638",
+      "#dc574c"
+    ],
+    "nota": "indices comecam em 1; 0 = transparente; rampas do escuro ao claro",
+    "ramps": [
+      {
+        "idx": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "name": "ouro"
+      },
+      {
+        "idx": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          13,
+          8
+        ],
+        "name": "aco"
+      },
+      {
+        "idx": [
+          1,
+          2,
+          14,
+          15,
+          16
+        ],
+        "name": "veludo"
+      }
+    ]
+  },
+  "report": {
+    "aviso": null,
+    "confianca_da_mascara": 0.7917649745941162,
+    "cores": 16,
+    "metodo": "redesenho por superpixels (Gerstner 2012 + detalhe ponderado)",
+    "orfaos_corrigidos": 134,
+    "tamanho": [
+      52,
+      130
+    ]
+  }
+}

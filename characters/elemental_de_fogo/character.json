@@ -1,0 +1,8 @@
+{
+ "nome": "Elemental de fogo",
+ "tipo": "bicho",
+ "pedido": "elemental de fogo",
+ "ordem": 5,
+ "acoes": "idle,walk,cast,hurt,death",
+ "nota": "Feito desta frase: “elemental de fogo”."
+}

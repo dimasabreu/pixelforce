@@ -1,0 +1,8 @@
+{
+ "nome": "Orc bárbaro",
+ "tipo": "criar",
+ "pedido": "orc bárbaro com ombreiras de espinho e machado grande",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “orc bárbaro com ombreiras de espinho e machado grande”."
+}

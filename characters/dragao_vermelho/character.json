@@ -1,0 +1,8 @@
+{
+ "nome": "Dragão vermelho",
+ "tipo": "bicho",
+ "pedido": "dragão vermelho de 116px",
+ "ordem": 5,
+ "acoes": "idle,fly,attack",
+ "nota": "Feito desta frase: “dragão vermelho de 116px”."
+}

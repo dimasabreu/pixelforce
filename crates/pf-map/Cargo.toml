@@ -1,0 +1,11 @@
+[package]
+name = "pf-map"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+pf-core.workspace = true
+pf-volume.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true

@@ -1,0 +1,8 @@
+{
+ "nome": "Goblin ladrão",
+ "tipo": "criar",
+ "pedido": "goblin ladrão de capuz verde com adagas",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “goblin ladrão de capuz verde com adagas”."
+}

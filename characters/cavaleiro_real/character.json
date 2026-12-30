@@ -1,0 +1,8 @@
+{
+ "nome": "Cavaleiro",
+ "tipo": "criar",
+ "pedido": "cavaleiro de armadura completa, elmo fechado, capa vermelha, espada e escudo",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “cavaleiro de armadura completa, elmo fechado, capa vermelha, espada e escudo”."
+}

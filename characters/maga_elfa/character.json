@@ -1,0 +1,8 @@
+{
+ "nome": "Maga elfa",
+ "tipo": "criar",
+ "pedido": "maga elfa de cabelo branco longo, robe roxo com borda dourada, sem chapéu, cajado",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “maga elfa de cabelo branco longo, robe roxo com borda dourada, sem chapéu, cajado”."
+}

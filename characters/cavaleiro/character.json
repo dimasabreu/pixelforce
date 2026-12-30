@@ -1,0 +1,47 @@
+{
+ "name": "Cavaleiro dourado",
+ "image": "../../assets/refs/cavaleiro_foto.jpg",
+ "pixelize": {
+  "modo": "redraw",
+  "altura": 128,
+  "cores": 16,
+  "paleta": "paleta.json",
+  "simplificar": 0.7,
+  "saturacao": 1.5
+ },
+ "rig": "rig.json",
+ "weapon": "rig",
+ "light": {
+  "az": 25,
+  "el": 50,
+  "forca": 0.6
+ },
+ "camera": {
+  "yaw": 25,
+  "pitch": 8
+ },
+ "actions": [
+  "idle",
+  "walk",
+  "run",
+  "jump",
+  "dodge",
+  "roll",
+  "attack_sword",
+  "attack_sword_2",
+  "attack_stab",
+  "attack_greatsword",
+  "attack_spin",
+  "attack_dagger",
+  "attack_spear",
+  "attack_bow",
+  "attack_crossbow",
+  "attack_unarmed",
+  "attack_kick",
+  "block",
+  "hurt",
+  "death",
+  "taunt"
+ ],
+ "luz_giratoria": true
+}

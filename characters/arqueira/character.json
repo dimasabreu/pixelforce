@@ -1,0 +1,8 @@
+{
+ "nome": "Arqueira",
+ "tipo": "criar",
+ "pedido": "arqueira de tranças loiras, túnica verde, capa marrom, aljava e arco",
+ "ordem": 4,
+ "acoes": "idle,walk,attack,hurt,death",
+ "nota": "Feito desta frase: “arqueira de tranças loiras, túnica verde, capa marrom, aljava e arco”."
+}

@@ -1,0 +1,23 @@
+[package]
+name = "pf-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+pf-core.workspace = true
+pf-vision.workspace = true
+pf-motion.workspace = true
+pf-rig.workspace = true
+pf-vfx.workspace = true
+pf-volume.workspace = true
+pf-neural.workspace = true
+pf-map.workspace = true
+pf-ui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+glam.workspace = true
+
+[[bin]]
+name = "pixelforce"
+path = "src/main.rs"

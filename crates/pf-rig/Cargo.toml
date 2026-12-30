@@ -1,0 +1,13 @@
+[package]
+name = "pf-rig"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+pf-core.workspace = true
+pf-motion.workspace = true
+pf-vfx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+glam.workspace = true
+rayon.workspace = true
