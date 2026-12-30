@@ -1,9 +1,9 @@
 # PixelForce
 
-Ferramenta de pixel art para jogos, operada por IA. Faz personagens, criaturas, itens, mapas, telas, magias e paisagens, animados e já conferidos, a partir de uma frase, de uma imagem ou de um modelo 3D.
+A pixel art tool for games, operated by AI. It makes characters, creatures, items, maps, screens, spells and landscapes, animated and already checked, from a sentence, an image or a 3D model.
 
-**Pediram arte?** Leia [IA.md](IA.md) antes de começar: ele leva do pedido à entrega. O executável sai em `target/release/pixelforce.exe` depois de compilar (abaixo) e roda de qualquer pasta. Grave a arte na pasta de quem pediu, nunca em `crates/`, `assets/`, `characters/` ou `knowledge/`.
+**Were you asked for art?** Read [AI.md](AI.md) first (em português: [IA.md](IA.md)): it takes you from request to delivery. The executable is `target/release/pixelforce` (`.exe` on Windows) after you build it (below), and it runs from any folder. Save the art in the folder of whoever asked for it, never in `crates/`, `assets/`, `characters/` or `knowledge/`.
 
-**A regra:** só entregue o que respondeu `aprovado: true` e que você olhou. Quem pediu não vai conferir.
+**The rule:** only deliver what answered `aprovado: true` (approved) and that you have looked at. The person who asked will not check it.
 
-**Vai mexer no código?** `cargo build --release -p pf-cli -j 4` compila; `cargo test --release -j 4` testa. Cada comando tem o texto de ajuda em `crates/pf-cli/src/args.rs`, que também vira a ajuda do terminal e as ferramentas do MCP.
+**Changing the code?** `cargo build --release -p pf-cli -j 4` builds; `cargo test --release -j 4` tests. Each command's help text is in `crates/pf-cli/src/args.rs`, which is also the source of the terminal help and the MCP tools. `AI.md` and `IA.md` are the same guide in two languages: change both.

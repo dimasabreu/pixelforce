@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `AI.md`: the guide for agents in English, also shown by `pixelforce guide delivery`.
+- `AGENTS.md`, `CLAUDE.md` and the bundled skill are now in English.
+
 ## 0.1.0
 
 First public release.

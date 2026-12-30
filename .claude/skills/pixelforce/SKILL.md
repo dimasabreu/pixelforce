@@ -1,12 +1,12 @@
 ---
 name: pixelforce
-description: Cria pixel art de jogo pronta para usar - personagens animados em 8 direções, criaturas, ícones de itens, mapas e tilesets, telas (HUD, inventário, loja, menu), magias e paisagens - a partir de uma frase, de uma imagem ou de um modelo 3D, e exporta para a Godot. Use quando pedirem sprite, sprite sheet, pixel art, tileset, ícone de item, interface de jogo, ou para transformar imagem ou modelo 3D em pixel art.
+description: Makes game-ready pixel art - characters animated in 8 directions, creatures, item icons, maps and tilesets, screens (HUD, inventory, shop, menu), spells and landscapes - from a sentence, an image or a 3D model, and exports to Godot. Use when asked for a sprite, sprite sheet, pixel art, tileset, item icon or game interface, or to turn an image or 3D model into pixel art. Também em português - sprite, ícone de item, mapa, tela de jogo, magia.
 ---
 
 # PixelForce
 
-O executável fica em `target/release/pixelforce.exe`, na raiz do repositório do PixelForce, e roda de qualquer pasta. Se ainda não existe, compile com `cargo build --release -p pf-cli`.
+The executable is `target/release/pixelforce` (`.exe` on Windows), at the root of the PixelForce repository, and it runs from any folder. If it does not exist yet, build it with `cargo build --release -p pf-cli`.
 
-1. Leia `IA.md`, na raiz do repositório: diz qual comando atende cada pedido e como fechar a entrega.
-2. Gere cada coisa na sua pasta, dentro do projeto de quem pediu.
-3. Só entregue o que respondeu `aprovado: true` e que você olhou (as imagens saem em `previas/`, em cada pasta). Quem pediu não vai conferir.
+1. Read `AI.md` at the root of the repository (em português: `IA.md`): it says which command answers each request and how to close the delivery.
+2. Generate each thing in its own folder, inside the project of whoever asked.
+3. Only deliver what answered `aprovado: true` (approved) and that you have looked at (the pictures are in `previas/`, in each folder). The person who asked will not check it.

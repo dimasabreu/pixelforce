@@ -12,6 +12,8 @@ macro_rules! temas {
 }
 static TEMAS: &[(&str, &str)] =
     temas!["01_fundamentos", "02_cor_e_luz", "03_personagens", "04_animacao", "05_mobs", "06_skills_vfx", "07_mapas_tiles", "08_ui", "09_mocap", "10_conversao_imagem", "11_volumetrico", "12_modelos3d", "13_imagem_para_sprite"];
+/// O IA.md em inglês. Fica fora de TEMAS para a busca não trazer o mesmo texto duas vezes.
+static ENTREGA_EN: &str = include_str!("../../../AI.md");
 static REGRAS: &str = include_str!("../../../knowledge/rules.json");
 
 /// Texto máximo devolvido por uma busca, para não estourar o contexto de quem lê.
@@ -131,6 +133,7 @@ pub fn comando(p: &Value) -> Saida {
             }
             Ok((json!({"ok": true, "tema": "rules", "areas": areas, "dica": "guide <ID> mostra a regra completa; guide rules --buscar <palavras> filtra"}), None))
         }
+        Some(t) if ["delivery", "ai", "ai.md"].contains(&simples(t).trim()) => Ok((json!({"ok": true, "tema": "delivery", "texto": ENTREGA_EN}), None)),
         Some(t) => {
             if let Some(r) = regras()?.into_iter().find(|r| r["id"].as_str().is_some_and(|i| i.eq_ignore_ascii_case(t.trim()))) {
                 return Ok((json!({"ok": true, "tema": "rules", "regra": r}), None));

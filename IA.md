@@ -1,5 +1,7 @@
 # PixelForce: do pedido à arte pronta
 
+[English](AI.md) · **Português**
+
 Você recebeu o PixelForce. Com ele você entrega pixel art de jogo sem desenhar à mão e sem escrever script: personagens animados em 8 direções, criaturas, itens, mapas, telas, magias e paisagens, a partir de uma frase, de uma imagem ou de um modelo 3D.
 
 **A regra da entrega:** cada comando desenha, confere e responde `aprovado`. Com `false`, `conserto` diz o que mudar no comando: mude e rode de novo. Só entregue o que está com `aprovado: true` **e** que você olhou. Ninguém vai conferir depois de você.

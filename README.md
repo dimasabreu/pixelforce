@@ -39,7 +39,7 @@ A sentence is enough to start, but **results come out better when you give the A
 
 PixelForce does not learn from examples or copy them. They help the AI describe the art better and judge the result. Only use images and models that you have the right to use.
 
-Example request: *"Read IA.md. Make the knight in this image, with idle, walk and attack in 8 directions. Match its colors and compare the result with the image before you deliver."*
+Example request: *"Read AI.md. Make the knight in this image, with idle, walk and attack in 8 directions. Match its colors and compare the result with the image before you deliver."*
 
 ## What it makes
 
@@ -78,11 +78,11 @@ cargo build --release -p pf-cli
 
 Then open `out/index.html`. Run any command without arguments to list its catalog.
 
-**With an AI agent:** open this folder in Claude Code, which reads `CLAUDE.md` and `.mcp.json`, or tell another agent to read [IA.md](IA.md). The bundled MCP configuration points to the Windows executable; on another system, remove `.exe` from `.mcp.json`.
+**With an AI agent:** open this folder in Claude Code, which reads `CLAUDE.md` and `.mcp.json`, or tell another agent to read [AI.md](AI.md). The bundled MCP configuration points to the Windows executable; on another system, remove `.exe` from `.mcp.json`.
 
 ## Good to know
 
-- **Commands, messages and guides are in Portuguese.** Many descriptions can be written in English. A full English interface is one of the best ways to help.
+- **Command names and messages are in Portuguese.** Most descriptions can be written in English, and [AI.md](AI.md), the guide for agents, explains the Portuguese keys. A full English interface is one of the best ways to help.
 - **Only tested on Windows so far.** Reports from Linux and macOS are welcome.
 - Godot exports are checked against the engine's documentation and demo files, but have not been opened in Godot. Tiled and Phaser are untested too.
 - One image shows one side. For a faithful character from every angle, start from a 3D model.

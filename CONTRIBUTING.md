@@ -27,7 +27,6 @@ Use `--release`: the tests draw many images.
 | Open an exported project in Godot 4.3+ and report what breaks | `crates/pf-cli/src/export.rs` |
 | Open a generated `.tmj` map in Tiled and report what breaks | `crates/pf-map` |
 | Load a sprite sheet in Phaser and share a minimal example | `js/` |
-| Translate [IA.md](IA.md), the guide for agents, into English | `IA.md` |
 | Translate one technique guide into English | `knowledge/` |
 | Translate command help into English | `crates/pf-cli/src/args.rs` |
 | Add missing English words for races, clothes or weapons | `crates/pf-volume/src/frase.rs` |
