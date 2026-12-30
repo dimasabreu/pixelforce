@@ -22,7 +22,7 @@ Command names, options, JSON keys and messages are in Portuguese. Descriptions c
 | `entendi` | What the sentence was turned into |
 | `previas/` | Folder with enlarged pictures for you to look at |
 
-Known gaps in English: for a ring icon write `anel de ouro` (gold ring); for walkable ground in a landscape write `com chão` (with ground).
+Known gaps in English: before an item name write `golden`, not `gold` (`golden ring`); for walkable ground in a landscape write `com chão` (with ground).
 
 ## 1. From request to command
 
@@ -64,7 +64,7 @@ One folder holds one thing. "Three wolves" makes one wolf, which the game repeat
 pixelforce criar "elf mage with white hair, purple robe and staff" -o art/mage --acoes "idle,walk,run,attack,cast,hurt,death"
 pixelforce bicho "grey wolf" -o art/wolf
 pixelforce skill art/mage --elemento fogo --alvo art/wolf -o art/fireball
-pixelforce item "ice staff, health potion, key, anel de ouro, apple, helmet, scroll, axe" --tamanho 32 -o art/items
+pixelforce item "ice staff, health potion, key, golden ring, apple, helmet, scroll, axe" --tamanho 32 -o art/items
 pixelforce mapa "village at night, with well and campfire" -o art/village
 pixelforce ui madeira --tela "hud,inventario" --itens art/items --retrato art/mage --fundo art/village --dados data.json -o art/screens
 pixelforce lint art
