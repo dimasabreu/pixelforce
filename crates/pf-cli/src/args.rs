@@ -387,7 +387,7 @@ pub static COMANDOS: &[Comando] = &[
             en("marco", "Construção em destaque (padrão: a do tema)", &["pagode", "castelo", "cabana", "moinho", "torre", "farol", "templo", "nenhum"]),
             en("arvore", "Árvore do primeiro plano, em montanha e ruinas", &["cerejeira", "carvalho", "pinheiro", "seca", "nenhuma"]),
             op("sem", Livre, "O que tirar, separado por vírgula: astro (sol ou lua), nuvens, passaros, petalas e as peças do tema"),
-            op("chao", Inteiro, "Altura do chão firme e em nível na base, por onde o personagem anda: de 20 px à metade da altura (padrão: sem; \"com chão\" na frase pede um quinto dela). A ficha traz a linha dos pés em pisa_y"),
+            op("chao", Inteiro, "Altura do chão firme por onde o personagem anda, de 20 px até metade da altura da tela. O padrão é sem chão. A frase \"com chão\" usa um quinto da altura da tela, com mínimo de 20 px. A ficha traz a linha dos pés em pisa_y"),
             op("nome", Texto, "Nome dos arquivos (padrão: paisagem_<tema>_<hora>)"),
             op("largura", Inteiro, "Largura em pixels (padrão 384)"),
             op("altura", Inteiro, "Altura em pixels (padrão 216)"),
