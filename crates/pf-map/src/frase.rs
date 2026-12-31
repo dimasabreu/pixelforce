@@ -1,6 +1,6 @@
 //! Da frase à paisagem ("castelo na montanha à noite, com pinheiros, sem pássaros") e ao mapa ("vila à noite, com lago").
 use crate::biomas::RECEITAS;
-use crate::cena::{padrao, pecas, CenaOpt};
+use crate::cena::{padrao, pecas, CenaOpt, CHAO_MINIMO};
 use crate::compor::{elementos, numero, objeto};
 use crate::nomes;
 use pf_volume::limpar_nome;
@@ -71,12 +71,18 @@ pub fn ler_frase_de_paisagem(frase: &str, base: &CenaOpt) -> Option<(CenaOpt, Ve
         let mut sem = false;
         for p in trecho.split_whitespace() {
             let p = limpar_nome(p);
-            if p == "sem" || p == "nem" {
+            if matches!(p.as_str(), "sem" | "nem" | "without") {
                 sem = true;
                 continue;
             }
-            if p == "com" {
+            // Em "without ground and birds at night", a hora fica fora da lista de exclusões.
+            if matches!(p.as_str(), "com" | "with" | "at" | "on" | "in") {
                 sem = false;
+                continue;
+            }
+            if matches!(p.as_str(), "chao" | "piso" | "solo" | "ground" | "floor") {
+                o.chao = if sem { 0 } else { (o.h / 5).max(CHAO_MINIMO) };
+                continue;
             }
             if sem {
                 if p != "e" {
@@ -97,8 +103,6 @@ pub fn ler_frase_de_paisagem(frase: &str, base: &CenaOpt) -> Option<(CenaOpt, Ve
                 }
             } else if p != "por" && acha(HORAS, &p).is_some() {
                 o.hora = acha(HORAS, &p).unwrap_or_default().into();
-            } else if matches!(p.as_str(), "chao" | "piso" | "solo") {
-                o.chao = o.h / 5;
             } else if p == "por" {
                 // "pôr do sol"
                 if limpar_nome(frase).contains("por_do_sol") {
@@ -109,7 +113,6 @@ pub fn ler_frase_de_paisagem(frase: &str, base: &CenaOpt) -> Option<(CenaOpt, Ve
             }
         }
     }
-    tira.retain(|p| !matches!(p.as_str(), "chao" | "piso" | "solo"));
     if tema.is_none() && tira.is_empty() && (&o.marco, &o.arvore, &o.hora) == (&base.marco, &base.arvore, &base.hora) {
         return None;
     }
@@ -251,6 +254,25 @@ mod tests {
         assert_eq!((le("costa ao amanhecer, com chão firme").0.chao, le("costa sem chão").0.chao, le("costa").0.chao), (43, 0, 0));
         assert_eq!(le("montanha com vulcão, sem dragão").1, ["vulcao", "sem dragao"]);
         assert!(ler_frase_de_paisagem("nada disso", &CenaOpt::default()).is_none());
+    }
+
+    #[test]
+    fn paisagem_com_e_sem_chao_em_ingles() {
+        for piso in ["ground", "floor"] {
+            let (o, s) = le(&format!("mountain without birds with {piso}"));
+            assert!(s.is_empty(), "{s:?}");
+            assert_eq!(o.sem, ["passaros"]);
+            assert_eq!(o.chao, o.h / 5);
+
+            let (o, s) = ler_frase_de_paisagem(&format!("castle on a mountain without {piso} at night"), &o).unwrap();
+            assert!(s.is_empty(), "{s:?}");
+            assert_eq!(o.chao, 0);
+            assert_eq!(o.hora, "noite");
+        }
+        let (o, s) = le("cabin without ground and birds in the forest at dawn");
+        assert!(s.is_empty(), "{s:?}");
+        assert_eq!((o.tema.as_str(), o.hora.as_str(), o.chao), ("floresta", "amanhecer", 0));
+        assert_eq!(o.sem, ["passaros"]);
     }
 
     #[test]

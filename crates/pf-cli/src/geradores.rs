@@ -265,21 +265,21 @@ pub fn paisagem(p: &Value) -> Saida {
         }));
     };
     let pasta = PathBuf::from(exige(p, "saida")?);
-    // Nome de tema ou frase; o que vier nas opções vale mais.
+    // A frase calcula a altura do chão a partir da altura final da tela.
+    let mut base = pf_map::CenaOpt::default();
+    base.h = inteiro(p, "altura", 96, 720)?.unwrap_or(base.h);
     let (mut o, sobrou) = if pf_map::temas().iter().any(|t| t.0 == pedido.trim()) {
-        (pf_map::CenaOpt { tema: pedido.trim().into(), ..Default::default() }, vec![])
+        (pf_map::CenaOpt { tema: pedido.trim().into(), ..base }, vec![])
     } else {
-        pf_map::ler_frase_de_paisagem(pedido, &pf_map::CenaOpt::default()).ok_or_else(|| {
+        pf_map::ler_frase_de_paisagem(pedido, &base).ok_or_else(|| {
             let l = |v: Vec<&'static str>| v.join(", ");
             format!("não entendi '{pedido}': diga um tema ({}) e, se quiser, a hora, um marco ({}) e o que tirar", l(pf_map::temas().iter().map(|t| t.0).collect()), l(pf_map::MARCOS.iter().map(|m| m.0).collect()))
         })?
     };
     o.w = inteiro(p, "largura", 160, 1280)?.unwrap_or(o.w);
-    o.h = inteiro(p, "altura", 96, 720)?.unwrap_or(o.h);
     o.seed = semente(p)?;
     o.quadros = inteiro(p, "quadros", 1, 64)?.unwrap_or(o.quadros);
-    // "com chão" na frase pede um quinto da tela.
-    o.chao = inteiro(p, "chao", 0, 360)?.unwrap_or(if o.chao > 0 { o.h / 5 } else { 0 });
+    o.chao = inteiro(p, "chao", 0, 360)?.unwrap_or(o.chao);
     for (k, campo) in [("hora", &mut o.hora), ("marco", &mut o.marco), ("arvore", &mut o.arvore)] {
         if let Some(v) = texto(p, k) {
             *campo = v.into();
@@ -384,6 +384,15 @@ pub mod tests {
         assert!(f.windows(2).all(|w| w[1] >= w[0]), "{f:?}");
         assert!(paisagem(&json!({"tema": "montanha", "hora": "tarde", "saida": d})).is_err());
         assert!(paisagem(&json!({"tema": "nada", "saida": d})).is_err());
+    }
+
+    #[test]
+    fn paisagem_com_chao_na_menor_tela() {
+        let d = pasta("paisagem_chao");
+        let (v, _) = paisagem(&json!({"tema": "castle on a mountain at night, with ground", "largura": 160, "altura": 96, "saida": d})).unwrap();
+        assert_eq!(v["aprovado"], true, "{v}");
+        assert_eq!(v["pisa_y"], 85);
+        assert!(v["camadas"].as_array().unwrap().iter().any(|c| c["nome"] == "chao"));
     }
 
     #[test]

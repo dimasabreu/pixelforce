@@ -55,6 +55,7 @@ pub struct Cena {
 
 /// Da beira do chão firme à linha em que os pés pisam.
 pub const PISADA: usize = 9;
+pub(crate) const CHAO_MINIMO: usize = 20;
 
 type Pilha = Vec<(&'static str, f32, Faixa)>;
 type Tema = (&'static str, &'static str, fn(&Ctx, f32) -> Pilha);
@@ -111,8 +112,8 @@ pub fn paisagem(o: &CenaOpt) -> Res<Cena> {
     if !(160..=1280).contains(&o.w) || !(96..=720).contains(&o.h) || !(1..=64).contains(&o.quadros) {
         return Err("tamanho deve ficar entre 160x96 e 1280x720, com 1 a 64 quadros".into());
     }
-    if o.chao > 0 && !(20..=o.h / 2).contains(&o.chao) {
-        return Err(format!("chao: a altura do chão firme vai de 20 a {} px (metade da tela); 0 tira", o.h / 2));
+    if o.chao > 0 && !(CHAO_MINIMO..=o.h / 2).contains(&o.chao) {
+        return Err(format!("chao: a altura do chão firme vai de {CHAO_MINIMO} a {} px (metade da tela); 0 tira", o.h / 2));
     }
     let dito = |pedido: &str, padrao: &'static str, l: &[(&'static str, &'static str)], que: &str| -> Res<&'static str> {
         if pedido.is_empty() {

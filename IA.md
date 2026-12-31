@@ -125,7 +125,7 @@ Leia `guide ui`.
 
 ### `paisagem`: vista de lado
 
-Temas: montanha, floresta, costa, deserto, ruinas, com hora, construção e árvore na frase. Grava a cena animada e cada camada com o seu fator de `parallax`; as camadas emendam na horizontal. Para o personagem andar nela, peça `com chão`: `pisa_y`, na resposta, é a linha dos pés.
+Temas: montanha, floresta, costa, deserto, ruinas, com hora, construção e árvore na frase. Grava a cena animada e cada camada com o seu fator de `parallax`; as camadas emendam na horizontal. Para o personagem andar nela, peça `com chão` ou `com piso`. A resposta indica a linha dos pés em `pisa_y`. Para tirar o chão, peça `sem chão`.
 
 ## 6. O que sai, e como usar no jogo
 

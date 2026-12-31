@@ -22,7 +22,7 @@ Command names, options, JSON keys and messages are in Portuguese. Descriptions c
 | `entendi` | What the sentence was turned into |
 | `previas/` | Folder with enlarged pictures for you to look at |
 
-Known gaps in English: before an item name write `golden`, not `gold` (`golden ring`); for walkable ground in a landscape write `com chão` (with ground).
+One known gap in English is the use of `gold` before an item name. Use `golden` as in `golden ring`.
 
 ## 1. From request to command
 
@@ -39,7 +39,7 @@ Known gaps in English: before an item name write `golden`, not `gold` (`golden r
 | Inventory, HUD, dialogue, shop, menu | `ui madeira --tela "hud,inventario" --itens art/items --retrato art/hero --fundo art/village --dados data.json -o art/screens` |
 | A whole spell: cast, fly and hit someone | `skill art/mage --elemento fogo --alvo art/wolf -o art/fireball` |
 | A loose effect: explosion, heal, slash, shield, dust | `vfx "ice explosion, heal" -o art/effects` |
-| Background for a title screen or a platformer | `paisagem "castle on a mountain at night, com chão" -o art/background` |
+| Background for a title screen or a platformer | `paisagem "castle on a mountain at night, with ground" -o art/background` |
 | A photo of a place as pixel art | `pixelize place.jpg --cena --altura 224 -o art/place/sprite.png`, then `viva` |
 | Use it in a JavaScript game | copy [js/pixelforce.js](js/pixelforce.js) and the character's folder; [js/exemplo.html](js/exemplo.html) shows walking and shooting |
 | All of this inside Godot | `exportar art -o game` |
@@ -140,7 +140,7 @@ Read `guide ui`.
 
 ### `paisagem`: side view
 
-Themes: montanha (mountain), floresta (forest), costa (coast), deserto (desert), ruinas (ruins), with time of day, building and tree in the sentence. It saves the animated scene and each layer with its `parallax` factor; the layers tile horizontally. For the character to walk on it, ask for `com chão`: `pisa_y`, in the answer, is the line of the feet.
+Themes: montanha (mountain), floresta (forest), costa (coast), deserto (desert), ruinas (ruins), with time of day, building and tree in the sentence. It saves the animated scene and each layer with its `parallax` factor; the layers tile horizontally. Use `with ground` or `with floor` to add a surface the character can walk on. The answer gives the y-coordinate of the character's feet in `pisa_y`. Use `without ground` to omit the surface.
 
 ## 6. What comes out, and how to use it in the game
 
